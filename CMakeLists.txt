@@ -10,3 +10,4 @@ endif()
 option(SANITIZE "Build with address and undefined-behavior checks" OFF)
 
 add_compile_options(-Wall -Wextra -Wpedantic -Wconversion)
+if(SANITIZE)
