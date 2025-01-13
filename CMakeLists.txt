@@ -11,3 +11,4 @@ option(SANITIZE "Build with address and undefined-behavior checks" OFF)
 
 add_compile_options(-Wall -Wextra -Wpedantic -Wconversion)
 if(SANITIZE)
+  add_compile_options(-fsanitize=address,undefined -fno-sanitize-recover=all)
