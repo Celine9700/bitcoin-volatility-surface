@@ -1,3 +1,4 @@
 // European options on a forward or futures price (Black, 1976).
 #pragma once
 #include <algorithm>
+#include <cmath>
