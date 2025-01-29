@@ -5,3 +5,5 @@
 #include <limits>
 #include <numbers>
 #include <stdexcept>
+
+namespace black76 {
