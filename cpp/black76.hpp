@@ -9,3 +9,5 @@
 namespace black76 {
 
 enum class Type { call, put };
+
+struct Contract {
