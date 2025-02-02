@@ -12,3 +12,4 @@ enum class Type { call, put };
 
 struct Contract {
     Type type;
+    double forward, strike;
