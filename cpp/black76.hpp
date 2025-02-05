@@ -15,3 +15,6 @@ struct Contract {
     double forward, strike;
     double discount;  // value today of 1 paid at expiry
     double years;
+};
+
+struct Value {
