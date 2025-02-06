@@ -18,3 +18,4 @@ struct Contract {
 };
 
 struct Value {
+    double price;
