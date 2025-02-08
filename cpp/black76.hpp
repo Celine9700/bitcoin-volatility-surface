@@ -19,3 +19,4 @@ struct Contract {
 
 struct Value {
     double price;
+    double delta;  // change in price per 1.00 move in the forward
