@@ -21,3 +21,6 @@ struct Value {
     double price;
     double delta;  // change in price per 1.00 move in the forward
     double vega;   // A rise in volatility from 20% to 21% changes the price by about 0.01 * vega.
+};
+
+inline double density(double x) { return std::exp(-0.5 * x * x) * std::numbers::inv_sqrtpi / std::numbers::sqrt2; }
