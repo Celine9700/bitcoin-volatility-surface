@@ -24,3 +24,4 @@ struct Value {
 };
 
 inline double density(double x) { return std::exp(-0.5 * x * x) * std::numbers::inv_sqrtpi / std::numbers::sqrt2; }
+inline double cumulative(double x) { return 0.5 * std::erfc(-x / std::numbers::sqrt2); }  // keeps its digits far in the tail
