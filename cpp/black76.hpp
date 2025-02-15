@@ -27,3 +27,4 @@ inline double density(double x) { return std::exp(-0.5 * x * x) * std::numbers::
 inline double cumulative(double x) { return 0.5 * std::erfc(-x / std::numbers::sqrt2); }  // keeps its digits far in the tail
 
 inline void check(const Contract& c) {
+    const auto positive = [](double x) { return std::isfinite(x) && x > 0; };
