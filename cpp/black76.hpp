@@ -29,3 +29,4 @@ inline double cumulative(double x) { return 0.5 * std::erfc(-x / std::numbers::s
 inline void check(const Contract& c) {
     const auto positive = [](double x) { return std::isfinite(x) && x > 0; };
     if (!positive(c.forward) || !positive(c.strike) || !positive(c.discount))
+        throw std::invalid_argument("forward, strike and discount must be positive");
