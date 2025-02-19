@@ -30,3 +30,4 @@ inline void check(const Contract& c) {
     const auto positive = [](double x) { return std::isfinite(x) && x > 0; };
     if (!positive(c.forward) || !positive(c.strike) || !positive(c.discount))
         throw std::invalid_argument("forward, strike and discount must be positive");
+    if (!std::isfinite(c.years) || c.years < 0) throw std::invalid_argument("time to expiry cannot be negative");
