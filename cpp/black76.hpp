@@ -1,0 +1,40 @@
+// European options on a forward or futures price (Black, 1976).
+#pragma once
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <numbers>
+#include <stdexcept>
+
+namespace black76 {
+
+enum class Type { call, put };
+
+struct Contract {
+    Type type;
+    double forward, strike;
+    double discount;  // value today of 1 paid at expiry
+    double years;
+};
+
+struct Value {
+    double price;
+    double delta;  // change in price per 1.00 move in the forward
+    double vega;   // A rise in volatility from 20% to 21% changes the price by about 0.01 * vega.
+};
+
+inline double density(double x) { return std::exp(-0.5 * x * x) * std::numbers::inv_sqrtpi / std::numbers::sqrt2; }
+inline double cumulative(double x) { return 0.5 * std::erfc(-x / std::numbers::sqrt2); }  // keeps its digits far in the tail
+
+inline void check(const Contract& c) {
+    const auto positive = [](double x) { return std::isfinite(x) && x > 0; };
+    if (!positive(c.forward) || !positive(c.strike) || !positive(c.discount))
+        throw std::invalid_argument("forward, strike and discount must be positive");
+    if (!std::isfinite(c.years) || c.years < 0) throw std::invalid_argument("time to expiry cannot be negative");
+}
+
+inline double intrinsic(const Contract& c) {  // undiscounted
+    return std::max(c.type == Type::call ? c.forward - c.strike : c.strike - c.forward, 0.0);
+}
+
+}  // namespace black76
