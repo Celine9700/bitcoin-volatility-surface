@@ -34,3 +34,4 @@ inline void check(const Contract& c) {
 }
 
 inline double intrinsic(const Contract& c) {  // undiscounted
+    return std::max(c.type == Type::call ? c.forward - c.strike : c.strike - c.forward, 0.0);
