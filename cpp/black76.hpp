@@ -41,3 +41,4 @@ namespace detail {
 
 // The call and put share the same time value. Use the out-of-the-money
 // option so there's no intrinsic value to subtract. Discount the result later.
+inline double time_value(double forward, double strike, double deviation) {
