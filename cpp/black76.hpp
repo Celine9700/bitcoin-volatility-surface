@@ -43,3 +43,4 @@ namespace detail {
 // option so there's no intrinsic value to subtract. Discount the result later.
 inline double time_value(double forward, double strike, double deviation) {
     if (deviation <= 0) return 0;
+    // At the strike, erf keeps the small difference between the two terms below.
