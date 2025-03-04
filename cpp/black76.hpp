@@ -45,3 +45,4 @@ inline double time_value(double forward, double strike, double deviation) {
     if (deviation <= 0) return 0;
     // At the strike, erf keeps the small difference between the two terms below.
     if (forward == strike) return forward * std::erf(deviation / (2 * std::numbers::sqrt2));
+    const double d1 = std::log(forward / strike) / deviation + 0.5 * deviation, d2 = d1 - deviation;
