@@ -47,3 +47,4 @@ inline double time_value(double forward, double strike, double deviation) {
     if (forward == strike) return forward * std::erf(deviation / (2 * std::numbers::sqrt2));
     const double d1 = std::log(forward / strike) / deviation + 0.5 * deviation, d2 = d1 - deviation;
     const double value = strike >= forward ? forward * cumulative(d1) - strike * cumulative(d2)
+                                           : strike * cumulative(-d2) - forward * cumulative(-d1);
