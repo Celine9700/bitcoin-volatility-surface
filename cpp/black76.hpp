@@ -48,3 +48,4 @@ inline double time_value(double forward, double strike, double deviation) {
     const double d1 = std::log(forward / strike) / deviation + 0.5 * deviation, d2 = d1 - deviation;
     const double value = strike >= forward ? forward * cumulative(d1) - strike * cumulative(d2)
                                            : strike * cumulative(-d2) - forward * cumulative(-d1);
+    return std::max(value, 0.0);
