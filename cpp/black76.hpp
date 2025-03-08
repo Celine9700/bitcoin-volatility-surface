@@ -49,3 +49,6 @@ inline double time_value(double forward, double strike, double deviation) {
     const double value = strike >= forward ? forward * cumulative(d1) - strike * cumulative(d2)
                                            : strike * cumulative(-d2) - forward * cumulative(-d1);
     return std::max(value, 0.0);
+}
+
+}  // namespace detail
