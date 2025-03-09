@@ -52,3 +52,5 @@ inline double time_value(double forward, double strike, double deviation) {
 }
 
 }  // namespace detail
+
+}  // namespace black76
