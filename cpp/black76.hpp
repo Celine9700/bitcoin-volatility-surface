@@ -53,4 +53,4 @@ inline double time_value(double forward, double strike, double deviation) {
 
 }  // namespace detail
 
-}  // namespace black76
+inline Value value(const Contract& c, double volatility) {
