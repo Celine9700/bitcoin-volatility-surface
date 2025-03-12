@@ -55,3 +55,4 @@ inline double time_value(double forward, double strike, double deviation) {
 
 inline Value value(const Contract& c, double volatility) {
     check(c);
+    if (!std::isfinite(volatility) || volatility < 0) throw std::invalid_argument("volatility cannot be negative");
