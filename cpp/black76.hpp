@@ -54,3 +54,4 @@ inline double time_value(double forward, double strike, double deviation) {
 }  // namespace detail
 
 inline Value value(const Contract& c, double volatility) {
+    check(c);
