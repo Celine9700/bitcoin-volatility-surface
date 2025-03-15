@@ -58,3 +58,4 @@ inline Value value(const Contract& c, double volatility) {
     if (!std::isfinite(volatility) || volatility < 0) throw std::invalid_argument("volatility cannot be negative");
     const double sign = c.type == Type::call ? 1 : -1;
     const double root = std::sqrt(c.years), deviation = volatility * root;
+    // With no uncertainty left, d1 is plus or minus infinity, or zero exactly at the strike.
