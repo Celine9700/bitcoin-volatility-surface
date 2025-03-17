@@ -59,3 +59,4 @@ inline Value value(const Contract& c, double volatility) {
     const double sign = c.type == Type::call ? 1 : -1;
     const double root = std::sqrt(c.years), deviation = volatility * root;
     // With no uncertainty left, d1 is plus or minus infinity, or zero exactly at the strike.
+    const double moneyness = std::log(c.forward / c.strike);
