@@ -62,3 +62,4 @@ inline Value value(const Contract& c, double volatility) {
     const double moneyness = std::log(c.forward / c.strike);
     const double d1 = deviation > 0      ? moneyness / deviation + 0.5 * deviation
                       : moneyness == 0.0 ? 0.0
+                                         : std::copysign(std::numeric_limits<double>::infinity(), moneyness);
