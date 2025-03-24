@@ -64,3 +64,4 @@ inline Value value(const Contract& c, double volatility) {
                       : moneyness == 0.0 ? 0.0
                                          : std::copysign(std::numeric_limits<double>::infinity(), moneyness);
     return {c.discount * (intrinsic(c) + detail::time_value(c.forward, c.strike, deviation)),
+            c.discount * sign * cumulative(sign * d1), c.discount * c.forward * density(d1) * root};
