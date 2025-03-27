@@ -67,4 +67,4 @@ inline Value value(const Contract& c, double volatility) {
             c.discount * sign * cumulative(sign * d1), c.discount * c.forward * density(d1) * root};
 }
 
-}  // namespace black76
+// The volatility that reproduces `price`. Throws if no volatility can.
