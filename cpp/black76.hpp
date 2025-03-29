@@ -70,3 +70,4 @@ inline Value value(const Contract& c, double volatility) {
 // The volatility that reproduces `price`. Throws if no volatility can.
 inline double implied_volatility(const Contract& c, double price) {
     check(c);
+    if (!std::isfinite(price)) throw std::invalid_argument("price must be a number");
