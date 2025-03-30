@@ -72,3 +72,4 @@ inline double implied_volatility(const Contract& c, double price) {
     check(c);
     if (!std::isfinite(price)) throw std::invalid_argument("price must be a number");
     if (c.years == 0) throw std::domain_error("no volatility is implied at expiry");
+    // Compare the quoted price with the discounted floor before dividing by the discount.
