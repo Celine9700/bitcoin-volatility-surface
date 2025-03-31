@@ -74,3 +74,5 @@ inline double implied_volatility(const Contract& c, double price) {
     if (c.years == 0) throw std::domain_error("no volatility is implied at expiry");
     // Compare the quoted price with the discounted floor before dividing by the discount.
     // Otherwise, rounding alone can make a zero-volatility option look like it has time value.
+    const double floor = c.discount * intrinsic(c), excess = price - floor;
+    const double rounding = 4 * std::numeric_limits<double>::epsilon() * floor;  // zero out of the money
