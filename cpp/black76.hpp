@@ -37,4 +37,20 @@ inline double intrinsic(const Contract& c) {  // undiscounted
     return std::max(c.type == Type::call ? c.forward - c.strike : c.strike - c.forward, 0.0);
 }
 
+namespace detail {
+
+// The call and put share the same time value. Use the out-of-the-money
+// option so there's no intrinsic value to subtract. Discount the result later.
+inline double time_value(double forward, double strike, double deviation) {
+    if (deviation <= 0) return 0;
+    // At the strike, erf keeps the small difference between the two terms below.
+    if (forward == strike) return forward * std::erf(deviation / (2 * std::numbers::sqrt2));
+    const double d1 = std::log(forward / strike) / deviation + 0.5 * deviation, d2 = d1 - deviation;
+    const double value = strike >= forward ? forward * cumulative(d1) - strike * cumulative(d2)
+                                           : strike * cumulative(-d2) - forward * cumulative(-d1);
+    return std::max(value, 0.0);
+}
+
+}  // namespace detail
+
 }  // namespace black76
