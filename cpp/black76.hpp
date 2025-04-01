@@ -53,4 +53,18 @@ inline double time_value(double forward, double strike, double deviation) {
 
 }  // namespace detail
 
+inline Value value(const Contract& c, double volatility) {
+    check(c);
+    if (!std::isfinite(volatility) || volatility < 0) throw std::invalid_argument("volatility cannot be negative");
+    const double sign = c.type == Type::call ? 1 : -1;
+    const double root = std::sqrt(c.years), deviation = volatility * root;
+    // With no uncertainty left, d1 is plus or minus infinity, or zero exactly at the strike.
+    const double moneyness = std::log(c.forward / c.strike);
+    const double d1 = deviation > 0      ? moneyness / deviation + 0.5 * deviation
+                      : moneyness == 0.0 ? 0.0
+                                         : std::copysign(std::numeric_limits<double>::infinity(), moneyness);
+    return {c.discount * (intrinsic(c) + detail::time_value(c.forward, c.strike, deviation)),
+            c.discount * sign * cumulative(sign * d1), c.discount * c.forward * density(d1) * root};
+}
+
 }  // namespace black76
