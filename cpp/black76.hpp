@@ -76,3 +76,4 @@ inline double implied_volatility(const Contract& c, double price) {
     // Otherwise, rounding alone can make a zero-volatility option look like it has time value.
     const double floor = c.discount * intrinsic(c), excess = price - floor;
     const double rounding = 4 * std::numeric_limits<double>::epsilon() * floor;  // zero out of the money
+    if (excess < -rounding) throw std::domain_error("price is below intrinsic value");
