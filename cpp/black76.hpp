@@ -78,3 +78,4 @@ inline double implied_volatility(const Contract& c, double price) {
     const double rounding = 4 * std::numeric_limits<double>::epsilon() * floor;  // zero out of the money
     if (excess < -rounding) throw std::domain_error("price is below intrinsic value");
     if (price >= c.discount * (c.type == Type::call ? c.forward : c.strike))
+        throw std::domain_error("price is above its no-arbitrage limit");
