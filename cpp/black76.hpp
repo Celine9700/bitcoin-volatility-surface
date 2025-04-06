@@ -80,3 +80,4 @@ inline double implied_volatility(const Contract& c, double price) {
     if (price >= c.discount * (c.type == Type::call ? c.forward : c.strike))
         throw std::domain_error("price is above its no-arbitrage limit");
     if (excess <= rounding) return 0;
+    const double target = excess / c.discount;
