@@ -81,3 +81,5 @@ inline double implied_volatility(const Contract& c, double price) {
         throw std::domain_error("price is above its no-arbitrage limit");
     if (excess <= rounding) return 0;
     const double target = excess / c.discount;
+
+    // Solve for deviation = volatility * sqrt(years). The value rises with it, from 0 to the ceiling.
