@@ -83,3 +83,4 @@ inline double implied_volatility(const Contract& c, double price) {
     const double target = excess / c.discount;
 
     // Solve for deviation = volatility * sqrt(years). The value rises with it, from 0 to the ceiling.
+    double low = 0, high = 1;
