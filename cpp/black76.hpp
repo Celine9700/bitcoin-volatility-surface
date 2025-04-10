@@ -84,3 +84,5 @@ inline double implied_volatility(const Contract& c, double price) {
 
     // Solve for deviation = volatility * sqrt(years). The value rises with it, from 0 to the ceiling.
     double low = 0, high = 1;
+    while (detail::time_value(c.forward, c.strike, high) < target) {
+        low = high;
