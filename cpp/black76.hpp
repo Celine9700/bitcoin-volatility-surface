@@ -86,3 +86,4 @@ inline double implied_volatility(const Contract& c, double price) {
     double low = 0, high = 1;
     while (detail::time_value(c.forward, c.strike, high) < target) {
         low = high;
+        high *= 2;
