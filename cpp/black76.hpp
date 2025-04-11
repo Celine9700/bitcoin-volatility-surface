@@ -87,3 +87,4 @@ inline double implied_volatility(const Contract& c, double price) {
     while (detail::time_value(c.forward, c.strike, high) < target) {
         low = high;
         high *= 2;
+        if (high > 128) throw std::domain_error("price is too close to its no-arbitrage limit");
