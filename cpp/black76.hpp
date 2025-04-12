@@ -90,3 +90,4 @@ inline double implied_volatility(const Contract& c, double price) {
         if (high > 128) throw std::domain_error("price is too close to its no-arbitrage limit");
     }
     // Use log prices so Newton's method can handle tiny values.
+    // If a step falls outside the current bounds, try the midpoint instead.
