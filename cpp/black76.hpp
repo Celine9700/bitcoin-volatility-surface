@@ -91,3 +91,4 @@ inline double implied_volatility(const Contract& c, double price) {
     }
     // Use log prices so Newton's method can handle tiny values.
     // If a step falls outside the current bounds, try the midpoint instead.
+    const double moneyness = std::log(c.forward / c.strike);
