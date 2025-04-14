@@ -93,3 +93,4 @@ inline double implied_volatility(const Contract& c, double price) {
     // If a step falls outside the current bounds, try the midpoint instead.
     const double moneyness = std::log(c.forward / c.strike);
     double x = std::clamp(std::sqrt(2 * std::abs(moneyness)), low + 0.01 * (high - low), high);
+    for (int i = 0; i < 200; ++i) {
