@@ -94,3 +94,5 @@ inline double implied_volatility(const Contract& c, double price) {
     const double moneyness = std::log(c.forward / c.strike);
     double x = std::clamp(std::sqrt(2 * std::abs(moneyness)), low + 0.01 * (high - low), high);
     for (int i = 0; i < 200; ++i) {
+        const double value = detail::time_value(c.forward, c.strike, x);
+        if (value == target) break;
