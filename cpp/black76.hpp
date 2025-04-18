@@ -98,3 +98,4 @@ inline double implied_volatility(const Contract& c, double price) {
         if (value == target) break;
         (value < target ? low : high) = x;
         const double slope = c.forward * density(moneyness / x + 0.5 * x);
+        double next = value > 0 && slope > 0 ? x - std::log(value / target) * value / slope : low;
