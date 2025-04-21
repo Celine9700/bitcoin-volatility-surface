@@ -102,3 +102,4 @@ inline double implied_volatility(const Contract& c, double price) {
         if (!(next > low && next < high)) next = 0.5 * (low + high);
         const bool done = std::abs(next - x) <= 2 * std::numeric_limits<double>::epsilon() * x;
         x = next;
+        if (done) break;
