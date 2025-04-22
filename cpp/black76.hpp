@@ -103,3 +103,8 @@ inline double implied_volatility(const Contract& c, double price) {
         const bool done = std::abs(next - x) <= 2 * std::numeric_limits<double>::epsilon() * x;
         x = next;
         if (done) break;
+    }
+    return x / std::sqrt(c.years);
+}
+
+}  // namespace black76
