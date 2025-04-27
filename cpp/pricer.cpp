@@ -1,3 +1,5 @@
 // pricer value    < "call|put forward strike discount years volatility" lines  > "price delta vega" lines
 // pricer implied  < "call|put forward strike discount years price" lines       > volatility lines
 // pricer bench
+// A line that cannot be priced gives "error <reason>" and the rest still run.
+#include "black76.hpp"
