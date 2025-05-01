@@ -3,3 +3,6 @@
 // pricer bench
 // A line that cannot be priced gives "error <reason>" and the rest still run.
 #include "black76.hpp"
+
+#include <chrono>
+#include <cstdio>
