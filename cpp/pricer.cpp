@@ -12,3 +12,7 @@
 #include <vector>
 
 using namespace black76;
+
+namespace {
+
+void run(bool implied) {
