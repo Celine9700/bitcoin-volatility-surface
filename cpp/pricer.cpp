@@ -18,3 +18,5 @@ namespace {
 void run(bool implied) {
     std::string line;
     while (std::getline(std::cin, line)) {
+        try {
+            std::istringstream in(line);
