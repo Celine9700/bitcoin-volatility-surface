@@ -20,3 +20,6 @@ void run(bool implied) {
     while (std::getline(std::cin, line)) {
         try {
             std::istringstream in(line);
+            std::string type, extra;
+            Contract c{};
+            double last{};
