@@ -67,4 +67,44 @@ inline Value value(const Contract& c, double volatility) {
             c.discount * sign * cumulative(sign * d1), c.discount * c.forward * density(d1) * root};
 }
 
+// The volatility that reproduces `price`. Throws if no volatility can.
+inline double implied_volatility(const Contract& c, double price) {
+    check(c);
+    if (!std::isfinite(price)) throw std::invalid_argument("price must be a number");
+    if (c.years == 0) throw std::domain_error("no volatility is implied at expiry");
+    // Compare the quoted price with the discounted floor before dividing by the discount.
+    // Otherwise, rounding alone can make a zero-volatility option look like it has time value.
+    const double floor = c.discount * intrinsic(c), excess = price - floor;
+    const double rounding = 4 * std::numeric_limits<double>::epsilon() * floor;  // zero out of the money
+    if (excess < -rounding) throw std::domain_error("price is below intrinsic value");
+    if (price >= c.discount * (c.type == Type::call ? c.forward : c.strike))
+        throw std::domain_error("price is above its no-arbitrage limit");
+    if (excess <= rounding) return 0;
+    const double target = excess / c.discount;
+
+    // Solve for deviation = volatility * sqrt(years). The value rises with it, from 0 to the ceiling.
+    double low = 0, high = 1;
+    while (detail::time_value(c.forward, c.strike, high) < target) {
+        low = high;
+        high *= 2;
+        if (high > 128) throw std::domain_error("price is too close to its no-arbitrage limit");
+    }
+    // Use log prices so Newton's method can handle tiny values.
+    // If a step falls outside the current bounds, try the midpoint instead.
+    const double moneyness = std::log(c.forward / c.strike);
+    double x = std::clamp(std::sqrt(2 * std::abs(moneyness)), low + 0.01 * (high - low), high);
+    for (int i = 0; i < 200; ++i) {
+        const double value = detail::time_value(c.forward, c.strike, x);
+        if (value == target) break;
+        (value < target ? low : high) = x;
+        const double slope = c.forward * density(moneyness / x + 0.5 * x);
+        double next = value > 0 && slope > 0 ? x - std::log(value / target) * value / slope : low;
+        if (!(next > low && next < high)) next = 0.5 * (low + high);
+        const bool done = std::abs(next - x) <= 2 * std::numeric_limits<double>::epsilon() * x;
+        x = next;
+        if (done) break;
+    }
+    return x / std::sqrt(c.years);
+}
+
 }  // namespace black76
