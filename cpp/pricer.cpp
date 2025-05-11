@@ -23,3 +23,5 @@ void run(bool implied) {
             std::string type, extra;
             Contract c{};
             double last{};
+            if (!(in >> type >> c.forward >> c.strike >> c.discount >> c.years >> last) || in >> extra ||
+                (type != "call" && type != "put"))
