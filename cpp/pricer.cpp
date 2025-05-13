@@ -25,3 +25,5 @@ void run(bool implied) {
             double last{};
             if (!(in >> type >> c.forward >> c.strike >> c.discount >> c.years >> last) || in >> extra ||
                 (type != "call" && type != "put"))
+                throw std::invalid_argument("expected: call|put and five numbers");
+            c.type = type == "call" ? Type::call : Type::put;
