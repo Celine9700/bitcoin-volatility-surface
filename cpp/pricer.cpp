@@ -29,3 +29,6 @@ void run(bool implied) {
             c.type = type == "call" ? Type::call : Type::put;
             if (implied) {
                 std::printf("%.17g\n", implied_volatility(c, last));
+            } else {
+                const Value v = value(c, last);
+                std::printf("%.17g %.17g %.17g\n", v.price, v.delta, v.vega);
