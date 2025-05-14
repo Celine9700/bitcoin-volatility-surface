@@ -27,3 +27,5 @@ void run(bool implied) {
                 (type != "call" && type != "put"))
                 throw std::invalid_argument("expected: call|put and five numbers");
             c.type = type == "call" ? Type::call : Type::put;
+            if (implied) {
+                std::printf("%.17g\n", implied_volatility(c, last));
