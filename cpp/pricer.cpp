@@ -32,3 +32,6 @@ void run(bool implied) {
             } else {
                 const Value v = value(c, last);
                 std::printf("%.17g %.17g %.17g\n", v.price, v.delta, v.vega);
+            }
+        } catch (const std::logic_error& e) {
+            std::printf("error %s\n", e.what());
