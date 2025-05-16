@@ -35,3 +35,9 @@ void run(bool implied) {
             }
         } catch (const std::logic_error& e) {
             std::printf("error %s\n", e.what());
+        }
+    }
+}
+
+void bench() {
+    std::vector<std::pair<Contract, double>> cases;
