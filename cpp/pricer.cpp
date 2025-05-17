@@ -41,3 +41,5 @@ void run(bool implied) {
 
 void bench() {
     std::vector<std::pair<Contract, double>> cases;
+    for (const double strike : {60000., 75000., 90000., 100000., 110000., 130000., 160000.})
+        for (const double years : {0.02, 0.1, 0.25, 0.5, 1.0})
