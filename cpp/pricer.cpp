@@ -45,3 +45,6 @@ void bench() {
         for (const double years : {0.02, 0.1, 0.25, 0.5, 1.0})
             for (const double vol : {0.3, 0.6, 0.9})
                 for (const Type type : {Type::call, Type::put})
+                    cases.push_back({{type, 100000, strike, 0.98, years}, vol});
+    using Clock = std::chrono::steady_clock;
+    constexpr int kPasses = 200;
