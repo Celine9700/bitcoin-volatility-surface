@@ -48,3 +48,5 @@ void bench() {
                     cases.push_back({{type, 100000, strike, 0.98, years}, vol});
     using Clock = std::chrono::steady_clock;
     constexpr int kPasses = 200;
+    const auto timed = [&](const char* name, auto&& f) {
+        std::vector<double> runs;
