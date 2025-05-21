@@ -50,3 +50,5 @@ void bench() {
     constexpr int kPasses = 200;
     const auto timed = [&](const char* name, auto&& f) {
         std::vector<double> runs;
+        double sink = 0;
+        for (int repeat = 0; repeat < 6; ++repeat) {
