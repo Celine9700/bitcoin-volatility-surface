@@ -54,3 +54,6 @@ void bench() {
         for (int repeat = 0; repeat < 6; ++repeat) {
             const auto begin = Clock::now();
             for (int i = 0; i < kPasses; ++i)
+                for (std::size_t j = 0; j < cases.size(); ++j) sink += f(j);
+            const double ns = std::chrono::duration<double, std::nano>(Clock::now() - begin).count();
+            if (repeat > 0) runs.push_back(ns / kPasses / static_cast<double>(cases.size()));  // first run warms up
