@@ -52,3 +52,5 @@ void bench() {
         std::vector<double> runs;
         double sink = 0;
         for (int repeat = 0; repeat < 6; ++repeat) {
+            const auto begin = Clock::now();
+            for (int i = 0; i < kPasses; ++i)
