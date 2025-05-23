@@ -57,3 +57,6 @@ void bench() {
                 for (std::size_t j = 0; j < cases.size(); ++j) sink += f(j);
             const double ns = std::chrono::duration<double, std::nano>(Clock::now() - begin).count();
             if (repeat > 0) runs.push_back(ns / kPasses / static_cast<double>(cases.size()));  // first run warms up
+        }
+        std::ranges::sort(runs);
+        std::printf("%-20s median %7.1f ns each (runs %.1f to %.1f)%s\n", name, runs[2], runs.front(), runs.back(),
