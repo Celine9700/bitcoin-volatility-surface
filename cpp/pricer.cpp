@@ -60,3 +60,6 @@ void bench() {
         }
         std::ranges::sort(runs);
         std::printf("%-20s median %7.1f ns each (runs %.1f to %.1f)%s\n", name, runs[2], runs.front(), runs.back(),
+                    std::isfinite(sink) ? "" : " invalid");
+    };
+    std::vector<double> prices;
