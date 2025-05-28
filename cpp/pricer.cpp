@@ -65,3 +65,5 @@ void bench() {
     std::vector<double> prices;
     for (const auto& [c, vol] : cases) prices.push_back(value(c, vol).price);
     timed("price, delta, vega", [&](std::size_t j) { return value(cases[j].first, cases[j].second).price; });
+    timed("implied volatility", [&](std::size_t j) {
+        try {
