@@ -63,3 +63,5 @@ void bench() {
                     std::isfinite(sink) ? "" : " invalid");
     };
     std::vector<double> prices;
+    for (const auto& [c, vol] : cases) prices.push_back(value(c, vol).price);
+    timed("price, delta, vega", [&](std::size_t j) { return value(cases[j].first, cases[j].second).price; });
