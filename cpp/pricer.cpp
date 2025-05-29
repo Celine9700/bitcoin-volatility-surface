@@ -67,3 +67,6 @@ void bench() {
     timed("price, delta, vega", [&](std::size_t j) { return value(cases[j].first, cases[j].second).price; });
     timed("implied volatility", [&](std::size_t j) {
         try {
+            return implied_volatility(cases[j].first, prices[j]);
+        } catch (const std::domain_error&) {
+            return 0.0;  // rounding can put a deep in-the-money price a hair below intrinsic
