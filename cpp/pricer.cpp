@@ -77,3 +77,5 @@ void bench() {
 }  // namespace
 
 int main(int argc, char** argv) {
+    const std::string mode = argc == 2 ? argv[1] : "";
+    if (mode == "value" || mode == "implied") run(mode == "implied");
