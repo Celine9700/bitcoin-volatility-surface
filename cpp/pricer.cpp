@@ -70,3 +70,10 @@ void bench() {
             return implied_volatility(cases[j].first, prices[j]);
         } catch (const std::domain_error&) {
             return 0.0;  // rounding can put a deep in-the-money price a hair below intrinsic
+        }
+    });
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
