@@ -81,3 +81,8 @@ int main(int argc, char** argv) {
     if (mode == "value" || mode == "implied") run(mode == "implied");
     else if (mode == "bench") bench();
     else {
+        std::cerr << "usage: pricer value|implied|bench\n";
+        return 2;
+    }
+    return std::fflush(stdout) == 0 ? 0 : 1;
+}
