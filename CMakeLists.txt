@@ -19,3 +19,5 @@ if(WIN32)
 endif()
 
 add_executable(pricer cpp/pricer.cpp)
+add_executable(test_black76 cpp/test_black76.cpp)
+enable_testing()
