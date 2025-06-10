@@ -14,3 +14,9 @@ void expect(bool ok, const char* what, const Contract& c, double vol) {
     ++failures;
     std::printf("FAILED %s: %s F=%g K=%g D=%g T=%g vol=%g\n", what, c.type == Type::call ? "call" : "put", c.forward,
                 c.strike, c.discount, c.years, vol);
+}
+
+bool near(double a, double b, double tolerance) { return std::abs(a - b) <= tolerance; }
+
+template <class Error>
+bool throws(const std::function<void()>& f) {
