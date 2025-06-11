@@ -20,3 +20,5 @@ bool near(double a, double b, double tolerance) { return std::abs(a - b) <= tole
 
 template <class Error>
 bool throws(const std::function<void()>& f) {
+    try {
+        f();
