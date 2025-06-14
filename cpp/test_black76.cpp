@@ -22,3 +22,7 @@ template <class Error>
 bool throws(const std::function<void()>& f) {
     try {
         f();
+    } catch (const Error&) {
+        return true;
+    }
+    return false;
