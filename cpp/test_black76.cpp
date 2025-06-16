@@ -26,3 +26,8 @@ bool throws(const std::function<void()>& f) {
         return true;
     }
     return false;
+}
+
+void grid() {
+    for (const double f : {0.5, 100.0, 95000.0})
+        for (const double ratio : {0.3, 0.7, 0.95, 1.0, 1.05, 1.5, 3.0})
