@@ -31,3 +31,6 @@ bool throws(const std::function<void()>& f) {
 void grid() {
     for (const double f : {0.5, 100.0, 95000.0})
         for (const double ratio : {0.3, 0.7, 0.95, 1.0, 1.05, 1.5, 3.0})
+            for (const double years : {1.0 / 365, 0.1, 1.0, 5.0})
+                for (const double vol : {0.05, 0.2, 0.6, 1.5}) {
+                    const double k = f * ratio, d = std::exp(-0.03 * years);
