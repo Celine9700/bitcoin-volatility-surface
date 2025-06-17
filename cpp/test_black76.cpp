@@ -34,3 +34,6 @@ void grid() {
             for (const double years : {1.0 / 365, 0.1, 1.0, 5.0})
                 for (const double vol : {0.05, 0.2, 0.6, 1.5}) {
                     const double k = f * ratio, d = std::exp(-0.03 * years);
+                    const Contract call{Type::call, f, k, d, years}, put{Type::put, f, k, d, years};
+                    const Value a = value(call, vol), b = value(put, vol);
+                    expect(near(a.price - b.price, d * (f - k), 1e-13 * f), "put-call parity", call, vol);
