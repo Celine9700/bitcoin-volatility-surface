@@ -37,3 +37,6 @@ void grid() {
                     const Contract call{Type::call, f, k, d, years}, put{Type::put, f, k, d, years};
                     const Value a = value(call, vol), b = value(put, vol);
                     expect(near(a.price - b.price, d * (f - k), 1e-13 * f), "put-call parity", call, vol);
+                    expect(near(a.delta - b.delta, d, 1e-14), "delta parity", call, vol);
+                    expect(a.vega == b.vega && a.vega >= 0, "call and put share vega", call, vol);
+                    for (const Contract& c : {call, put}) {
