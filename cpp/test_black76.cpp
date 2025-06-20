@@ -40,3 +40,5 @@ void grid() {
                     expect(near(a.delta - b.delta, d, 1e-14), "delta parity", call, vol);
                     expect(a.vega == b.vega && a.vega >= 0, "call and put share vega", call, vol);
                     for (const Contract& c : {call, put}) {
+                        const Value v = value(c, vol);
+                        const double limit = d * (c.type == Type::call ? f : k);
