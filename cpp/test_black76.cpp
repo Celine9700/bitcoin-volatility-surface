@@ -42,3 +42,6 @@ void grid() {
                     for (const Contract& c : {call, put}) {
                         const Value v = value(c, vol);
                         const double limit = d * (c.type == Type::call ? f : k);
+                        expect(v.price >= d * intrinsic(c) && v.price <= limit, "no-arbitrage limits", c, vol);
+                        // Central differences know nothing about the formulas for the sensitivities.
+                        const double h = 1e-5 * f, e = 1e-5;
