@@ -17,3 +17,5 @@ endif()
 if(WIN32)
   add_link_options(-static)
 endif()
+
+add_executable(pricer cpp/pricer.cpp)
