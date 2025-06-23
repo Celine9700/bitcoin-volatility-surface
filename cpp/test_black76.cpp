@@ -48,3 +48,6 @@ void grid() {
                         Contract up = c, down = c;
                         up.forward += h, down.forward -= h;
                         expect(near(v.delta, (value(up, vol).price - value(down, vol).price) / (2 * h), 2e-6), "delta", c, vol);
+                        expect(near(v.vega / f, (value(c, vol + e).price - value(c, vol - e).price) / (2 * e) / f, 1e-7),
+                               "vega", c, vol);
+                        // Recovering volatility is only possible while the price depends on it.
