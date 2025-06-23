@@ -45,3 +45,6 @@ void grid() {
                         expect(v.price >= d * intrinsic(c) && v.price <= limit, "no-arbitrage limits", c, vol);
                         // Central differences know nothing about the formulas for the sensitivities.
                         const double h = 1e-5 * f, e = 1e-5;
+                        Contract up = c, down = c;
+                        up.forward += h, down.forward -= h;
+                        expect(near(v.delta, (value(up, vol).price - value(down, vol).price) / (2 * h), 2e-6), "delta", c, vol);
