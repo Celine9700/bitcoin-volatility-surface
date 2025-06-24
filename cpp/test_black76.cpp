@@ -51,3 +51,6 @@ void grid() {
                         expect(near(v.vega / f, (value(c, vol + e).price - value(c, vol - e).price) / (2 * e) / f, 1e-7),
                                "vega", c, vol);
                         // Recovering volatility is only possible while the price depends on it.
+                        if (v.price - d * intrinsic(c) > 1e-9 * f) {
+                            const double found = implied_volatility(c, v.price);
+                            expect(near(value(c, found).price, v.price, 1e-13 * f), "implied volatility reprices", c, vol);
