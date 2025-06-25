@@ -54,3 +54,11 @@ void grid() {
                         if (v.price - d * intrinsic(c) > 1e-9 * f) {
                             const double found = implied_volatility(c, v.price);
                             expect(near(value(c, found).price, v.price, 1e-13 * f), "implied volatility reprices", c, vol);
+                            expect(near(found, vol, 1e-14 * f / v.vega + 1e-12), "implied volatility", c, vol);
+                        }
+                    }
+                }
+}
+
+void edges() {
+    const Contract in{Type::call, 110, 100, 0.9, 0}, out{Type::put, 110, 100, 0.9, 0}, at{Type::call, 100, 100, 0.9, 0};
