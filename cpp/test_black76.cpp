@@ -62,3 +62,6 @@ void grid() {
 
 void edges() {
     const Contract in{Type::call, 110, 100, 0.9, 0}, out{Type::put, 110, 100, 0.9, 0}, at{Type::call, 100, 100, 0.9, 0};
+    expect(near(value(in, 0.5).price, 9, 1e-14) && value(in, 0.5).delta == 0.9 && value(in, 0.5).vega == 0, "expiry, in", in, 0.5);
+    expect(value(out, 0.5).price == 0 && value(out, 0.5).delta == 0, "expiry, out", out, 0.5);
+    expect(value(at, 0.5).price == 0 && value(at, 0.5).delta == 0.45, "expiry, at the strike", at, 0.5);
