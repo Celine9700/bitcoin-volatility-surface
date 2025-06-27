@@ -65,3 +65,5 @@ void edges() {
     expect(near(value(in, 0.5).price, 9, 1e-14) && value(in, 0.5).delta == 0.9 && value(in, 0.5).vega == 0, "expiry, in", in, 0.5);
     expect(value(out, 0.5).price == 0 && value(out, 0.5).delta == 0, "expiry, out", out, 0.5);
     expect(value(at, 0.5).price == 0 && value(at, 0.5).delta == 0.45, "expiry, at the strike", at, 0.5);
+    const Contract c{Type::call, 110, 100, 0.9, 1};
+    expect(near(value(c, 0).price, 9, 1e-14) && value(c, 0).delta == 0.9, "zero volatility", c, 0);
