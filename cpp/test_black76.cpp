@@ -67,3 +67,7 @@ void edges() {
     expect(value(at, 0.5).price == 0 && value(at, 0.5).delta == 0.45, "expiry, at the strike", at, 0.5);
     const Contract c{Type::call, 110, 100, 0.9, 1};
     expect(near(value(c, 0).price, 9, 1e-14) && value(c, 0).delta == 0.9, "zero volatility", c, 0);
+    expect(implied_volatility({Type::call, 90, 100, 0.9, 1}, 0) == 0, "worthless option implies zero", c, 0);
+
+    // A price of about 1e-20 still gives its volatility back.
+    const Contract tail{Type::call, 100, 200, 1, 0.1};
