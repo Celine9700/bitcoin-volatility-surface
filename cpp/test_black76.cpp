@@ -71,3 +71,7 @@ void edges() {
 
     // A price of about 1e-20 still gives its volatility back.
     const Contract tail{Type::call, 100, 200, 1, 0.1};
+    const double tiny = value(tail, 0.25).price;
+    expect(tiny > 0 && tiny < 1e-15 && near(implied_volatility(tail, tiny), 0.25, 1e-10), "far tail", tail, 0.25);
+
+    // A price exactly at discounted intrinsic value implies zero, whatever way it was rounded.
