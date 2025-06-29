@@ -75,3 +75,6 @@ void edges() {
     expect(tiny > 0 && tiny < 1e-15 && near(implied_volatility(tail, tiny), 0.25, 1e-10), "far tail", tail, 0.25);
 
     // A price exactly at discounted intrinsic value implies zero, whatever way it was rounded.
+    const Contract floor{Type::call, 100, 90, 0.98, 1};
+    expect(implied_volatility(floor, 9.8) == 0, "at intrinsic", floor, 0);
+    for (int i = 1; i < 400; ++i) {
