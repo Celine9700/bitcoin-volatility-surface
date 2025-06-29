@@ -78,3 +78,6 @@ void edges() {
     const Contract floor{Type::call, 100, 90, 0.98, 1};
     expect(implied_volatility(floor, 9.8) == 0, "at intrinsic", floor, 0);
     for (int i = 1; i < 400; ++i) {
+        const Contract x{Type::put, 100, 100 + 0.37 * i, 0.9 + 0.00025 * i, 1};
+        const double price = x.discount * intrinsic(x);
+        for (const double p : {price, std::nextafter(price, 0.0), std::nextafter(price, 1e9)})
