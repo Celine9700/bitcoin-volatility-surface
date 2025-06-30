@@ -81,3 +81,7 @@ void edges() {
         const Contract x{Type::put, 100, 100 + 0.37 * i, 0.9 + 0.00025 * i, 1};
         const double price = x.discount * intrinsic(x);
         for (const double p : {price, std::nextafter(price, 0.0), std::nextafter(price, 1e9)})
+            expect(implied_volatility(x, p) == 0, "at intrinsic, rounded", x, 0);
+    }
+    // At the strike, price is forward * vol / sqrt(2 pi) for tiny volatility.
+    for (const double vol : {1e-4, 1e-8, 1e-12}) {
