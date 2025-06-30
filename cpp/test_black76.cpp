@@ -85,3 +85,5 @@ void edges() {
     }
     // At the strike, price is forward * vol / sqrt(2 pi) for tiny volatility.
     for (const double vol : {1e-4, 1e-8, 1e-12}) {
+        const Contract x{Type::call, 100, 100, 1, 1};
+        const double price = value(x, vol).price, exact = 100 * vol / std::sqrt(2 * std::numbers::pi);
