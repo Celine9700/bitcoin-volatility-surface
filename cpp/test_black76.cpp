@@ -92,3 +92,6 @@ void edges() {
 
     using Bad = std::invalid_argument;
     using None = std::domain_error;
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    expect(throws<None>([&] { implied_volatility(c, 8.9); }), "below intrinsic", c, 0);
+    expect(throws<None>([&] { implied_volatility(c, 99); }), "at the upper limit", c, 0);
