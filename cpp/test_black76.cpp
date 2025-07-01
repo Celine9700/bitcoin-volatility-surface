@@ -87,3 +87,8 @@ void edges() {
     for (const double vol : {1e-4, 1e-8, 1e-12}) {
         const Contract x{Type::call, 100, 100, 1, 1};
         const double price = value(x, vol).price, exact = 100 * vol / std::sqrt(2 * std::numbers::pi);
+        expect(near(price / exact, 1, 1e-9) && near(implied_volatility(x, price) / vol, 1, 1e-12), "tiny, at the strike", x, vol);
+    }
+
+    using Bad = std::invalid_argument;
+    using None = std::domain_error;
