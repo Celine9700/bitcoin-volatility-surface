@@ -98,3 +98,6 @@ void edges() {
     expect(throws<None>([&] { implied_volatility(in, 9); }), "implied at expiry", in, 0);
     expect(throws<Bad>([&] { implied_volatility(c, nan); }), "price not a number", c, 0);
     expect(throws<Bad>([&] { value(c, -0.1); }), "negative volatility", c, -0.1);
+    expect(throws<Bad>([&] { value(c, nan); }), "volatility not a number", c, 0);
+    expect(throws<Bad>([&] { value({Type::call, 0, 100, 1, 1}, 0.2); }), "zero forward", c, 0.2);
+    expect(throws<Bad>([&] { value({Type::call, 100, 100, 1, -1}, 0.2); }), "negative time", c, 0.2);
