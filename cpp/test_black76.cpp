@@ -95,3 +95,6 @@ void edges() {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     expect(throws<None>([&] { implied_volatility(c, 8.9); }), "below intrinsic", c, 0);
     expect(throws<None>([&] { implied_volatility(c, 99); }), "at the upper limit", c, 0);
+    expect(throws<None>([&] { implied_volatility(in, 9); }), "implied at expiry", in, 0);
+    expect(throws<Bad>([&] { implied_volatility(c, nan); }), "price not a number", c, 0);
+    expect(throws<Bad>([&] { value(c, -0.1); }), "negative volatility", c, -0.1);
