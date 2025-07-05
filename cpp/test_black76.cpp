@@ -101,3 +101,9 @@ void edges() {
     expect(throws<Bad>([&] { value(c, nan); }), "volatility not a number", c, 0);
     expect(throws<Bad>([&] { value({Type::call, 0, 100, 1, 1}, 0.2); }), "zero forward", c, 0.2);
     expect(throws<Bad>([&] { value({Type::call, 100, 100, 1, -1}, 0.2); }), "negative time", c, 0.2);
+}
+
+}  // namespace
+
+int main() {
+    grid();
