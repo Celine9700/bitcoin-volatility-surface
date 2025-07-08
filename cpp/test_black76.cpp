@@ -107,3 +107,7 @@ void edges() {
 
 int main() {
     grid();
+    edges();
+    std::printf(failures ? "%d checks failed\n" : "all checks passed\n", failures);
+    return failures != 0;
+}
