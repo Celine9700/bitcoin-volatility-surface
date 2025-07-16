@@ -2,3 +2,4 @@
 
 The price is the discounted average payoff over the lognormal distribution of the final
 price. This uses none of the closed formulas in the C++.
+"""
