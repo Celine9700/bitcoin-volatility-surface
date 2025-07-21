@@ -7,3 +7,5 @@ import itertools
 import math
 from pathlib import Path
 import subprocess
+
+import numpy as np
