@@ -10,3 +10,5 @@ import subprocess
 
 import numpy as np
 import pytest
+
+BUILD = Path(__file__).resolve().parent.parent / "build"
