@@ -12,3 +12,4 @@ import numpy as np
 import pytest
 
 BUILD = Path(__file__).resolve().parent.parent / "build"
+CASES = list(itertools.product(["call", "put"], [95000.0], [30000.0, 80000.0, 95000.0, 105000.0, 200000.0],
