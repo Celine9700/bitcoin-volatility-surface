@@ -14,3 +14,7 @@ import pytest
 BUILD = Path(__file__).resolve().parent.parent / "build"
 CASES = list(itertools.product(["call", "put"], [95000.0], [30000.0, 80000.0, 95000.0, 105000.0, 200000.0],
                                [0.97], [2 / 365, 0.25, 2.0], [0.15, 0.6, 1.2]))
+
+
+def pricer(mode, rows):
+    program = next(p for p in (BUILD / "pricer.exe", BUILD / "pricer") if p.exists())
