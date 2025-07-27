@@ -18,3 +18,4 @@ CASES = list(itertools.product(["call", "put"], [95000.0], [30000.0, 80000.0, 95
 
 def pricer(mode, rows):
     program = next(p for p in (BUILD / "pricer.exe", BUILD / "pricer") if p.exists())
+    text = "\n".join(" ".join(map(str, r)) for r in rows)
