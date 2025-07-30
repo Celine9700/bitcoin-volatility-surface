@@ -21,3 +21,6 @@ def pricer(mode, rows):
     text = "\n".join(" ".join(map(str, r)) for r in rows)
     done = subprocess.run([program, mode], input=text, capture_output=True, text=True, check=True)
     return done.stdout.splitlines()
+
+
+def integrate(kind, forward, strike, discount, years, vol):
