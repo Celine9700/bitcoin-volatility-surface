@@ -26,3 +26,4 @@ def pricer(mode, rows):
 def integrate(kind, forward, strike, discount, years, vol):
     s = vol * math.sqrt(years)
     kink = (math.log(strike / forward) + s * s / 2) / s
+    low, high = (max(kink, -14.0), 14.0 + s) if kind == "call" else (-14.0, min(kink, 14.0 + s))
