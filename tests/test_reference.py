@@ -30,3 +30,4 @@ def integrate(kind, forward, strike, discount, years, vol):
     if low >= high:
         return 0.0
     nodes, weights = np.polynomial.legendre.leggauss(40)
+    edges = np.linspace(low, high, 41)
