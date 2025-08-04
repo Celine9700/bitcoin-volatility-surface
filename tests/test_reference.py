@@ -29,3 +29,4 @@ def integrate(kind, forward, strike, discount, years, vol):
     low, high = (max(kink, -14.0), 14.0 + s) if kind == "call" else (-14.0, min(kink, 14.0 + s))
     if low >= high:
         return 0.0
+    nodes, weights = np.polynomial.legendre.leggauss(40)
