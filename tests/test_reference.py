@@ -31,3 +31,4 @@ def integrate(kind, forward, strike, discount, years, vol):
         return 0.0
     nodes, weights = np.polynomial.legendre.leggauss(40)
     edges = np.linspace(low, high, 41)
+    half = np.diff(edges)[:, None] / 2
