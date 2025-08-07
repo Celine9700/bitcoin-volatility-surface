@@ -33,3 +33,4 @@ def integrate(kind, forward, strike, discount, years, vol):
     edges = np.linspace(low, high, 41)
     half = np.diff(edges)[:, None] / 2
     z = edges[:-1, None] + half * (nodes + 1)
+    payoff = np.abs(forward * np.exp(s * z - s * s / 2) - strike)
