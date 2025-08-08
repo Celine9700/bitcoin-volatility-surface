@@ -34,3 +34,4 @@ def integrate(kind, forward, strike, discount, years, vol):
     half = np.diff(edges)[:, None] / 2
     z = edges[:-1, None] + half * (nodes + 1)
     payoff = np.abs(forward * np.exp(s * z - s * s / 2) - strike)
+    return discount * float((half * weights * payoff * np.exp(-z * z / 2)).sum()) / math.sqrt(2 * math.pi)
