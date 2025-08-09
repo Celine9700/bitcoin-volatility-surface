@@ -35,3 +35,6 @@ def integrate(kind, forward, strike, discount, years, vol):
     z = edges[:-1, None] + half * (nodes + 1)
     payoff = np.abs(forward * np.exp(s * z - s * s / 2) - strike)
     return discount * float((half * weights * payoff * np.exp(-z * z / 2)).sum()) / math.sqrt(2 * math.pi)
+
+
+def test_prices_match_the_integral():
