@@ -40,3 +40,6 @@ def integrate(kind, forward, strike, discount, years, vol):
 def test_prices_match_the_integral():
     for case, line in zip(CASES, pricer("value", CASES), strict=True):
         assert float(line.split()[0]) == pytest.approx(integrate(*case), rel=1e-9, abs=1e-8), case
+
+
+def test_volatility_survives_the_round_trip_through_text():
