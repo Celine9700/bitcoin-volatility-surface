@@ -45,3 +45,4 @@ def test_prices_match_the_integral():
 def test_volatility_survives_the_round_trip_through_text():
     priced = [(c, *map(float, line.split())) for c, line in zip(CASES, pricer("value", CASES), strict=True)]
     known = [(c, price) for c, price, _, vega in priced if vega > 1]
+    assert len(known) > 50
