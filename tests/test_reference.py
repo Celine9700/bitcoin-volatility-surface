@@ -48,3 +48,6 @@ def test_volatility_survives_the_round_trip_through_text():
     assert len(known) > 50
     for (c, _), line in zip(known, pricer("implied", [(*c[:5], p) for c, p in known]), strict=True):
         assert float(line) == pytest.approx(c[5], abs=1e-9), c
+
+
+def test_a_bad_line_is_reported_and_the_rest_still_run():
