@@ -47,3 +47,4 @@ def test_volatility_survives_the_round_trip_through_text():
     known = [(c, price) for c, price, _, vega in priced if vega > 1]
     assert len(known) > 50
     for (c, _), line in zip(known, pricer("implied", [(*c[:5], p) for c, p in known]), strict=True):
+        assert float(line) == pytest.approx(c[5], abs=1e-9), c
