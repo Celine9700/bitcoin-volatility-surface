@@ -53,3 +53,4 @@ def test_volatility_survives_the_round_trip_through_text():
 def test_a_bad_line_is_reported_and_the_rest_still_run():
     out = pricer("value", [("call", 100, 100, 1, 1, 0.2), ("call", -1, 100, 1, 1, 0.2), ("swap", 1, 1, 1, 1, 1),
                            ("call", 100, 100, 1, 1), ("put", 100, 100, 1, 1, 0.2)])
+    assert [line.startswith("error") for line in out] == [False, True, True, True, False]
