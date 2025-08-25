@@ -2,3 +2,5 @@
 // k is log(strike / forward) and w is total variance, volatility squared times years.
 #pragma once
 #include "black76.hpp"
+
+#include <array>
