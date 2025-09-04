@@ -10,3 +10,5 @@
 #include <vector>
 
 namespace surface {
+
+using black76::Contract;
