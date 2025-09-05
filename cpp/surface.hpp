@@ -15,3 +15,4 @@ using black76::Contract;
 using black76::Type;
 
 struct Quote {
+    std::string expiry;
