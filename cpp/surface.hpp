@@ -16,3 +16,4 @@ using black76::Type;
 
 struct Quote {
     std::string expiry;
+    double years, forward;
