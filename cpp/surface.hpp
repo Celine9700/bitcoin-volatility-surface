@@ -18,3 +18,4 @@ struct Quote {
     std::string expiry;
     double years, forward;
     Type type;
+    double strike, bid, ask;  // prices as a fraction of the forward, which is how bitcoin-settled options trade
