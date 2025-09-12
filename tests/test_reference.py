@@ -40,3 +40,17 @@ def integrate(kind, forward, strike, discount, years, vol):
 def test_prices_match_the_integral():
     for case, line in zip(CASES, pricer("value", CASES), strict=True):
         assert float(line.split()[0]) == pytest.approx(integrate(*case), rel=1e-9, abs=1e-8), case
+
+
+def test_volatility_survives_the_round_trip_through_text():
+    priced = [(c, *map(float, line.split())) for c, line in zip(CASES, pricer("value", CASES), strict=True)]
+    known = [(c, price) for c, price, _, vega in priced if vega > 1]
+    assert len(known) > 50
+    for (c, _), line in zip(known, pricer("implied", [(*c[:5], p) for c, p in known]), strict=True):
+        assert float(line) == pytest.approx(c[5], abs=1e-9), c
+
+
+def test_a_bad_line_is_reported_and_the_rest_still_run():
+    out = pricer("value", [("call", 100, 100, 1, 1, 0.2), ("call", -1, 100, 1, 1, 0.2), ("swap", 1, 1, 1, 1, 1),
+                           ("call", 100, 100, 1, 1), ("put", 100, 100, 1, 1, 0.2)])
+    assert [line.startswith("error") for line in out] == [False, True, True, True, False]
