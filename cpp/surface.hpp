@@ -19,3 +19,6 @@ struct Quote {
     double years, forward;
     Type type;
     double strike, bid, ask;  // prices as a fraction of the forward, which is how bitcoin-settled options trade
+};
+
+// Gatheral's raw SVI: w(k) = a + b (rho (k - m) + sqrt((k - m)^2 + sigma^2))
