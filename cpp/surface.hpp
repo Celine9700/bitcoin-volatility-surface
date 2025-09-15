@@ -23,3 +23,4 @@ struct Quote {
 
 // Gatheral's raw SVI: w(k) = a + b (rho (k - m) + sqrt((k - m)^2 + sigma^2))
 struct Svi {
+    double a, b, rho, m, sigma;
