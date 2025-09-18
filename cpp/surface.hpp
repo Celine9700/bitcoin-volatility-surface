@@ -26,3 +26,4 @@ struct Svi {
     double a, b, rho, m, sigma;
 
     double variance(double k) const { return a + b * (rho * (k - m) + std::hypot(k - m, sigma)); }
+    double slope(double k) const { return b * (rho + (k - m) / std::hypot(k - m, sigma)); }
