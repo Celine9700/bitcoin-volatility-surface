@@ -28,3 +28,4 @@ struct Svi {
     double variance(double k) const { return a + b * (rho * (k - m) + std::hypot(k - m, sigma)); }
     double slope(double k) const { return b * (rho + (k - m) / std::hypot(k - m, sigma)); }
     double curvature(double k) const { return b * sigma * sigma / std::pow(std::hypot(k - m, sigma), 3); }
+    // Proportional to the probability density at k. Below zero, some butterfly spread has a negative price.
