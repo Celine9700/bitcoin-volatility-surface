@@ -31,3 +31,4 @@ struct Svi {
     // Proportional to the probability density at k. Below zero, some butterfly spread has a negative price.
     double density_factor(double k) const {
         const double w = variance(k), d = slope(k), x = 1 - k * d / (2 * w);
+        return x * x - d * d / 4 * (1 / w + 0.25) + curvature(k) / 2;
