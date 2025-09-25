@@ -34,3 +34,6 @@ struct Svi {
         return x * x - d * d / 4 * (1 / w + 0.25) + curvature(k) / 2;
     }
     double volatility(double k, double years) const { return std::sqrt(variance(k) / years); }
+};
+
+}  // namespace surface
