@@ -36,4 +36,4 @@ struct Svi {
     double volatility(double k, double years) const { return std::sqrt(variance(k) / years); }
 };
 
-}  // namespace surface
+struct Rules {
