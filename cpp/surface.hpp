@@ -37,3 +37,4 @@ struct Svi {
 };
 
 struct Rules {
+    double min_years = 2.0 / 365;     // the last two days move with every tick of the forward
