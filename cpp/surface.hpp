@@ -40,3 +40,4 @@ struct Rules {
     double min_years = 2.0 / 365;     // the last two days move with every tick of the forward
     double min_price = 0.0005;        // Below five ticks, a single tick (0.0001) exceeds 20% of the bid.
     double max_relative_spread = 0.25;
+    double max_abs_k = 1.2;
