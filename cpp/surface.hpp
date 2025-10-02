@@ -44,3 +44,4 @@ struct Rules {
 };
 
 struct Point {
+    double k, vol, bid_vol, ask_vol;
