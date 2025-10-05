@@ -46,3 +46,6 @@ struct Rules {
 struct Point {
     double k, vol, bid_vol, ask_vol;
     Quote quote;
+};
+
+enum class Reason { kept, one_sided, crossed, in_the_money, too_short, too_cheap, too_wide, too_far, no_volatility };
