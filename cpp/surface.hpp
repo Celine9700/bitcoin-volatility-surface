@@ -49,3 +49,4 @@ struct Point {
 };
 
 enum class Reason { kept, one_sided, crossed, in_the_money, too_short, too_cheap, too_wide, too_far, no_volatility };
+inline constexpr std::array kReasons{"kept", "one_sided", "crossed", "in_the_money", "too_short", "too_cheap", "too_wide", "too_far", "no_volatility"};
