@@ -52,3 +52,4 @@ enum class Reason { kept, one_sided, crossed, in_the_money, too_short, too_cheap
 inline constexpr std::array kReasons{"kept", "one_sided", "crossed", "in_the_money", "too_short", "too_cheap", "too_wide", "too_far", "no_volatility"};
 
 inline Reason judge(const Quote& q, const Rules& r, Point& out) {
+    for (const double x : {q.years, q.forward, q.strike})
