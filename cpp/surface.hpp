@@ -53,3 +53,4 @@ inline constexpr std::array kReasons{"kept", "one_sided", "crossed", "in_the_mon
 
 inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     for (const double x : {q.years, q.forward, q.strike})
+        if (!std::isfinite(x)) throw std::invalid_argument("quote fields must be numbers");
