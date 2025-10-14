@@ -57,3 +57,4 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     if (q.forward <= 0 || q.strike <= 0) throw std::invalid_argument("forward and strike must be positive");
     if (!(q.bid > 0) || !(q.ask > 0) || !std::isfinite(q.bid) || !std::isfinite(q.ask)) return Reason::one_sided;
     if (q.ask < q.bid) return Reason::crossed;
+    const double k = std::log(q.strike / q.forward), mid = (q.bid + q.ask) / 2;
