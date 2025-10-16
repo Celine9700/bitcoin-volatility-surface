@@ -58,3 +58,4 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     if (!(q.bid > 0) || !(q.ask > 0) || !std::isfinite(q.bid) || !std::isfinite(q.ask)) return Reason::one_sided;
     if (q.ask < q.bid) return Reason::crossed;
     const double k = std::log(q.strike / q.forward), mid = (q.bid + q.ask) / 2;
+    // Each strike is used once, through the option without intrinsic value. Its price is all time value.
