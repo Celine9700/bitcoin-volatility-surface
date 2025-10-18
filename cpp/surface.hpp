@@ -60,3 +60,4 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     const double k = std::log(q.strike / q.forward), mid = (q.bid + q.ask) / 2;
     // Each strike is used once, through the option without intrinsic value. Its price is all time value.
     if (q.type == Type::call ? k < 0 : k >= 0) return Reason::in_the_money;
+    if (q.years < r.min_years) return Reason::too_short;
