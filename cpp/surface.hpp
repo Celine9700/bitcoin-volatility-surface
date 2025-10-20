@@ -62,3 +62,4 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     if (q.type == Type::call ? k < 0 : k >= 0) return Reason::in_the_money;
     if (q.years < r.min_years) return Reason::too_short;
     if (q.bid < r.min_price) return Reason::too_cheap;
+    if ((q.ask - q.bid) / mid > r.max_relative_spread) return Reason::too_wide;
