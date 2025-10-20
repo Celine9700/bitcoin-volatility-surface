@@ -1,0 +1,39 @@
+// A volatility surface from option quotes: filter, imply, fit one SVI curve per expiry, check for arbitrage.
+// k is log(strike / forward) and w is total variance, volatility squared times years.
+#pragma once
+#include "black76.hpp"
+
+#include <array>
+#include <map>
+#include <ranges>
+#include <string>
+#include <vector>
+
+namespace surface {
+
+using black76::Contract;
+using black76::Type;
+
+struct Quote {
+    std::string expiry;
+    double years, forward;
+    Type type;
+    double strike, bid, ask;  // prices as a fraction of the forward, which is how bitcoin-settled options trade
+};
+
+// Gatheral's raw SVI: w(k) = a + b (rho (k - m) + sqrt((k - m)^2 + sigma^2))
+struct Svi {
+    double a, b, rho, m, sigma;
+
+    double variance(double k) const { return a + b * (rho * (k - m) + std::hypot(k - m, sigma)); }
+    double slope(double k) const { return b * (rho + (k - m) / std::hypot(k - m, sigma)); }
+    double curvature(double k) const { return b * sigma * sigma / std::pow(std::hypot(k - m, sigma), 3); }
+    // Proportional to the probability density at k. Below zero, some butterfly spread has a negative price.
+    double density_factor(double k) const {
+        const double w = variance(k), d = slope(k), x = 1 - k * d / (2 * w);
+        return x * x - d * d / 4 * (1 / w + 0.25) + curvature(k) / 2;
+    }
+    double volatility(double k, double years) const { return std::sqrt(variance(k) / years); }
+};
+
+}  // namespace surface
