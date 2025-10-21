@@ -65,3 +65,4 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     if ((q.ask - q.bid) / mid > r.max_relative_spread) return Reason::too_wide;
     if (std::abs(k) > r.max_abs_k) return Reason::too_far;
     const Contract c{q.type, q.forward, q.strike, 1, q.years};
+    try {
