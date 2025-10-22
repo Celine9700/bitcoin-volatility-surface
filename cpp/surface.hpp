@@ -67,3 +67,4 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     const Contract c{q.type, q.forward, q.strike, 1, q.years};
     try {
         const auto vol = [&](double price) { return black76::implied_volatility(c, price * q.forward); };
+        out = {k, vol(mid), vol(q.bid), vol(q.ask), q};
