@@ -66,3 +66,4 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     if (std::abs(k) > r.max_abs_k) return Reason::too_far;
     const Contract c{q.type, q.forward, q.strike, 1, q.years};
     try {
+        const auto vol = [&](double price) { return black76::implied_volatility(c, price * q.forward); };
