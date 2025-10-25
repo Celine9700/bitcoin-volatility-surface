@@ -68,3 +68,4 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     try {
         const auto vol = [&](double price) { return black76::implied_volatility(c, price * q.forward); };
         out = {k, vol(mid), vol(q.bid), vol(q.ask), q};
+    } catch (const std::domain_error&) {
