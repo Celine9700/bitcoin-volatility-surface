@@ -70,3 +70,5 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
         out = {k, vol(mid), vol(q.bid), vol(q.ask), q};
     } catch (const std::domain_error&) {
         return Reason::no_volatility;
+    }
+    return Reason::kept;
