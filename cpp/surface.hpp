@@ -74,4 +74,4 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     return Reason::kept;
 }
 
-}  // namespace surface
+inline constexpr double kGridEdge = 1.5, kGridStep = 0.02;
