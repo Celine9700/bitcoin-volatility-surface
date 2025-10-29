@@ -72,3 +72,6 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
         return Reason::no_volatility;
     }
     return Reason::kept;
+}
+
+}  // namespace surface
