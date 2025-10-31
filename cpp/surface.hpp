@@ -75,3 +75,5 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
 }
 
 inline constexpr double kGridEdge = 1.5, kGridStep = 0.02;
+
+struct Arbitrage {
