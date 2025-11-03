@@ -78,3 +78,4 @@ inline constexpr double kGridEdge = 1.5, kGridStep = 0.02;
 
 struct Arbitrage {
     double least_density = std::numeric_limits<double>::infinity();   // smallest density factor
+    double least_calendar = std::numeric_limits<double>::infinity();  // smallest rise in variance to the next expiry
