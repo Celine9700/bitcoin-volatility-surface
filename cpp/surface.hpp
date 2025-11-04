@@ -80,3 +80,4 @@ struct Arbitrage {
     double least_density = std::numeric_limits<double>::infinity();   // smallest density factor
     double least_calendar = std::numeric_limits<double>::infinity();  // smallest rise in variance to the next expiry
     double wing_slope = 0;                                            // must not exceed 2
+    bool free() const { return least_density >= 0 && least_calendar >= 0 && wing_slope <= 2; }
