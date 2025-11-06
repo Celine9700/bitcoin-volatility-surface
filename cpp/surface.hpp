@@ -84,3 +84,4 @@ struct Arbitrage {
 };
 
 inline Arbitrage check(const Svi& s, const Svi* after, double step = kGridStep / 4) {
+    Arbitrage out;
