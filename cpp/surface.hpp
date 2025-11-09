@@ -87,3 +87,4 @@ inline Arbitrage check(const Svi& s, const Svi* after, double step = kGridStep /
     Arbitrage out;
     const int n = static_cast<int>(std::lround(2 * kGridEdge / step));
     for (int i = 0; i <= n; ++i) {
+        const double k = -kGridEdge + i * step;
