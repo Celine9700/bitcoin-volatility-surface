@@ -88,3 +88,4 @@ inline Arbitrage check(const Svi& s, const Svi* after, double step = kGridStep /
     const int n = static_cast<int>(std::lround(2 * kGridEdge / step));
     for (int i = 0; i <= n; ++i) {
         const double k = -kGridEdge + i * step;
+        out.least_density = std::min(out.least_density, s.variance(k) > 0 ? s.density_factor(k) : -1.0);
