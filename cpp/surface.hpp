@@ -92,3 +92,4 @@ inline Arbitrage check(const Svi& s, const Svi* after, double step = kGridStep /
         if (after) out.least_calendar = std::min(out.least_calendar, after->variance(k) - s.variance(k));
     }
     out.wing_slope = s.b * (1 + std::abs(s.rho));
+    return out;
