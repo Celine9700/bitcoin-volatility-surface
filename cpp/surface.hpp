@@ -93,3 +93,6 @@ inline Arbitrage check(const Svi& s, const Svi* after, double step = kGridStep /
     }
     out.wing_slope = s.b * (1 + std::abs(s.rho));
     return out;
+}
+
+}  // namespace surface
