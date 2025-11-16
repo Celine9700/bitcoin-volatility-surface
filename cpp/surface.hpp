@@ -95,4 +95,4 @@ inline Arbitrage check(const Svi& s, const Svi* after, double step = kGridStep /
     return out;
 }
 
-}  // namespace surface
+using Vec = std::array<double, 5>;
