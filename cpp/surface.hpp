@@ -96,3 +96,5 @@ inline Arbitrage check(const Svi& s, const Svi* after, double step = kGridStep /
 }
 
 using Vec = std::array<double, 5>;
+
+// Nelder and Mead's simplex search. Derivative-free, so the penalties below may have corners.
