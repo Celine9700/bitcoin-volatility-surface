@@ -99,3 +99,4 @@ using Vec = std::array<double, 5>;
 
 // Nelder and Mead's simplex search. Derivative-free, so the penalties below may have corners.
 template <class F>
+Vec minimise(F&& f, Vec x, double size, int steps) {
