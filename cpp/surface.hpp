@@ -102,3 +102,5 @@ template <class F>
 Vec minimise(F&& f, Vec x, double size, int steps) {
     std::array<std::pair<double, Vec>, 6> s;
     s[0] = {f(x), x};
+    for (std::size_t i = 0; i < 5; ++i) {
+        Vec y = x;
