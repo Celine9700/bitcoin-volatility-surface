@@ -105,3 +105,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
     for (std::size_t i = 0; i < 5; ++i) {
         Vec y = x;
         y[i] += size;
+        s[i + 1] = {f(y), y};
