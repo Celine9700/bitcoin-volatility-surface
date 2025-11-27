@@ -108,3 +108,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
         s[i + 1] = {f(y), y};
     }
     const auto order = [&] { std::ranges::sort(s, {}, &std::pair<double, Vec>::first); };
+    order();
