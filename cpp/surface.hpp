@@ -36,4 +36,42 @@ struct Svi {
     double volatility(double k, double years) const { return std::sqrt(variance(k) / years); }
 };
 
+struct Rules {
+    double min_years = 2.0 / 365;     // the last two days move with every tick of the forward
+    double min_price = 0.0005;        // Below five ticks, a single tick (0.0001) exceeds 20% of the bid.
+    double max_relative_spread = 0.25;
+    double max_abs_k = 1.2;
+};
+
+struct Point {
+    double k, vol, bid_vol, ask_vol;
+    Quote quote;
+};
+
+enum class Reason { kept, one_sided, crossed, in_the_money, too_short, too_cheap, too_wide, too_far, no_volatility };
+inline constexpr std::array kReasons{"kept", "one_sided", "crossed", "in_the_money", "too_short", "too_cheap", "too_wide", "too_far", "no_volatility"};
+
+inline Reason judge(const Quote& q, const Rules& r, Point& out) {
+    for (const double x : {q.years, q.forward, q.strike})
+        if (!std::isfinite(x)) throw std::invalid_argument("quote fields must be numbers");
+    if (q.forward <= 0 || q.strike <= 0) throw std::invalid_argument("forward and strike must be positive");
+    if (!(q.bid > 0) || !(q.ask > 0) || !std::isfinite(q.bid) || !std::isfinite(q.ask)) return Reason::one_sided;
+    if (q.ask < q.bid) return Reason::crossed;
+    const double k = std::log(q.strike / q.forward), mid = (q.bid + q.ask) / 2;
+    // Each strike is used once, through the option without intrinsic value. Its price is all time value.
+    if (q.type == Type::call ? k < 0 : k >= 0) return Reason::in_the_money;
+    if (q.years < r.min_years) return Reason::too_short;
+    if (q.bid < r.min_price) return Reason::too_cheap;
+    if ((q.ask - q.bid) / mid > r.max_relative_spread) return Reason::too_wide;
+    if (std::abs(k) > r.max_abs_k) return Reason::too_far;
+    const Contract c{q.type, q.forward, q.strike, 1, q.years};
+    try {
+        const auto vol = [&](double price) { return black76::implied_volatility(c, price * q.forward); };
+        out = {k, vol(mid), vol(q.bid), vol(q.ask), q};
+    } catch (const std::domain_error&) {
+        return Reason::no_volatility;
+    }
+    return Reason::kept;
+}
+
 }  // namespace surface
