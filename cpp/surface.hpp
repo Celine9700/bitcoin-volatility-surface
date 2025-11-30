@@ -112,3 +112,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
     for (int n = 0; n < steps && s[5].first - s[0].first > 1e-13 * (1 + s[0].first); ++n) {
         Vec centre{};
         for (std::size_t i = 0; i < 5; ++i)
+            for (std::size_t j = 0; j < 5; ++j) centre[j] += s[i].second[j] / 5;
