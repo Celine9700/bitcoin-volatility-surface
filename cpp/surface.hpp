@@ -110,3 +110,5 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
     const auto order = [&] { std::ranges::sort(s, {}, &std::pair<double, Vec>::first); };
     order();
     for (int n = 0; n < steps && s[5].first - s[0].first > 1e-13 * (1 + s[0].first); ++n) {
+        Vec centre{};
+        for (std::size_t i = 0; i < 5; ++i)
