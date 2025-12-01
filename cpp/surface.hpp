@@ -74,4 +74,25 @@ inline Reason judge(const Quote& q, const Rules& r, Point& out) {
     return Reason::kept;
 }
 
+inline constexpr double kGridEdge = 1.5, kGridStep = 0.02;
+
+struct Arbitrage {
+    double least_density = std::numeric_limits<double>::infinity();   // smallest density factor
+    double least_calendar = std::numeric_limits<double>::infinity();  // smallest rise in variance to the next expiry
+    double wing_slope = 0;                                            // must not exceed 2
+    bool free() const { return least_density >= 0 && least_calendar >= 0 && wing_slope <= 2; }
+};
+
+inline Arbitrage check(const Svi& s, const Svi* after, double step = kGridStep / 4) {
+    Arbitrage out;
+    const int n = static_cast<int>(std::lround(2 * kGridEdge / step));
+    for (int i = 0; i <= n; ++i) {
+        const double k = -kGridEdge + i * step;
+        out.least_density = std::min(out.least_density, s.variance(k) > 0 ? s.density_factor(k) : -1.0);
+        if (after) out.least_calendar = std::min(out.least_calendar, after->variance(k) - s.variance(k));
+    }
+    out.wing_slope = s.b * (1 + std::abs(s.rho));
+    return out;
+}
+
 }  // namespace surface
