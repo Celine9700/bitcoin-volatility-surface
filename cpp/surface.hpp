@@ -115,3 +115,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
             for (std::size_t j = 0; j < 5; ++j) centre[j] += s[i].second[j] / 5;
         const auto along = [&](double t) {
             Vec y;
+            for (std::size_t j = 0; j < 5; ++j) y[j] = centre[j] + t * (s[5].second[j] - centre[j]);
