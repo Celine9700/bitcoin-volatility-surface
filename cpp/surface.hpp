@@ -117,3 +117,6 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
             Vec y;
             for (std::size_t j = 0; j < 5; ++j) y[j] = centre[j] + t * (s[5].second[j] - centre[j]);
             return std::pair{f(y), y};
+        };
+        const auto reflected = along(-1);
+        if (reflected.first < s[0].first) {
