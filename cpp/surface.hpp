@@ -122,3 +122,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
         if (reflected.first < s[0].first) {
             s[5] = std::min(reflected, along(-2));
         } else if (reflected.first < s[4].first) {
+            s[5] = reflected;
