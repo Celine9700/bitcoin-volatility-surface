@@ -124,3 +124,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
         } else if (reflected.first < s[4].first) {
             s[5] = reflected;
         } else {
+            const auto inner = reflected.first < s[5].first ? along(-0.5) : along(0.5);
