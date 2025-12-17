@@ -128,3 +128,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
             if (inner.first < std::min(reflected.first, s[5].first)) {
                 s[5] = inner;
             } else {
+                for (std::size_t i = 1; i < 6; ++i) {
