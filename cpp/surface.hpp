@@ -130,3 +130,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
             } else {
                 for (std::size_t i = 1; i < 6; ++i) {
                     for (std::size_t j = 0; j < 5; ++j) s[i].second[j] = (s[i].second[j] + s[0].second[j]) / 2;
+                    s[i].first = f(s[i].second);
