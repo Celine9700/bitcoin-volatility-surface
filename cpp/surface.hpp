@@ -135,3 +135,8 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
             }
         }
         order();
+    }
+    return s[0].second;
+}
+
+}  // namespace surface
