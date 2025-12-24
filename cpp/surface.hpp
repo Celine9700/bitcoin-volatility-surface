@@ -139,4 +139,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
     return s[0].second;
 }
 
-}  // namespace surface
+// Weighted least squares in volatility. A quote counts less when its own bid and ask disagree more.
