@@ -142,3 +142,4 @@ Vec minimise(F&& f, Vec x, double size, int steps) {
 // Weighted least squares in volatility. A quote counts less when its own bid and ask disagree more.
 inline Svi fit(const std::vector<Point>& points, double years, const Svi* after) {
     if (points.size() < 6) throw std::invalid_argument("at least six quotes are needed for five parameters");
+    // Free variables: log of the lowest variance, log b, atanh rho, m, log sigma. All real numbers are allowed.
