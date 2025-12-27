@@ -144,3 +144,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
     if (points.size() < 6) throw std::invalid_argument("at least six quotes are needed for five parameters");
     // Free variables: log of the lowest variance, log b, atanh rho, m, log sigma. All real numbers are allowed.
     const auto decode = [](const Vec& x) {
+        const double b = std::exp(x[1]), rho = std::tanh(x[2]), sigma = std::exp(x[4]);
