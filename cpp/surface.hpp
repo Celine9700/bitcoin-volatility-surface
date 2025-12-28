@@ -148,3 +148,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
         return Svi{std::exp(x[0]) - b * sigma * std::sqrt(1 - rho * rho), b, rho, x[3], sigma};
     };
     double lowest = points[0].vol, total = 0;
+    for (const auto& p : points) lowest = std::min(lowest, p.vol);
