@@ -149,3 +149,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
     };
     double lowest = points[0].vol, total = 0;
     for (const auto& p : points) lowest = std::min(lowest, p.vol);
+    std::vector<double> weight;
