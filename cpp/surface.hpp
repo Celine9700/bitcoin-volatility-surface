@@ -151,3 +151,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
     for (const auto& p : points) lowest = std::min(lowest, p.vol);
     std::vector<double> weight;
     for (const auto& p : points) {
+        // Cap the weight so one unusually tight quote can't dominate the fit.
