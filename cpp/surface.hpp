@@ -153,3 +153,5 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
     for (const auto& p : points) {
         // Cap the weight so one unusually tight quote can't dominate the fit.
         const double half = std::max((p.ask_vol - p.bid_vol) / 2, 0.0025);
+        weight.push_back(1 / (half * half));
+        total += weight.back();
