@@ -155,3 +155,5 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
         const double half = std::max((p.ask_vol - p.bid_vol) / 2, 0.0025);
         weight.push_back(1 / (half * half));
         total += weight.back();
+    }
+    const auto loss = [&](const Vec& x) {
