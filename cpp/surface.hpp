@@ -157,3 +157,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
         total += weight.back();
     }
     const auto loss = [&](const Vec& x) {
+        const Svi s = decode(x);
