@@ -158,3 +158,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
     }
     const auto loss = [&](const Vec& x) {
         const Svi s = decode(x);
+        double error = 0, broken = 0;
