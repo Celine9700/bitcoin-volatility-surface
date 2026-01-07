@@ -160,3 +160,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
         const Svi s = decode(x);
         double error = 0, broken = 0;
         for (std::size_t i = 0; i < points.size(); ++i) {
+            const double d = s.volatility(points[i].k, years) - points[i].vol;
