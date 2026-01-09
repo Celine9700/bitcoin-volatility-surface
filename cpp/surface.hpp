@@ -162,3 +162,6 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
         for (std::size_t i = 0; i < points.size(); ++i) {
             const double d = s.volatility(points[i].k, years) - points[i].vol;
             error += weight[i] * d * d / total;
+        }
+        const Arbitrage a = check(s, after, kGridStep);
+        const auto below = [&](double value, double margin) { broken += std::max(0.0, margin - value); };
