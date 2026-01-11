@@ -167,3 +167,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
         const auto below = [&](double value, double margin) { broken += std::max(0.0, margin - value); };
         below(a.least_density, 1e-3);
         if (after) below(a.least_calendar / years, 1e-4);
+        below(2 - a.wing_slope, 1e-3);
