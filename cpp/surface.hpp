@@ -168,3 +168,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
         below(a.least_density, 1e-3);
         if (after) below(a.least_calendar / years, 1e-4);
         below(2 - a.wing_slope, 1e-3);
+        const double out = error + broken;
