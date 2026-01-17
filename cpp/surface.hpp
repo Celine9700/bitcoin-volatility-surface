@@ -170,3 +170,6 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
         below(2 - a.wing_slope, 1e-3);
         const double out = error + broken;
         return std::isfinite(out) ? out : 1e9;
+    };
+    Vec best{};
+    double least = std::numeric_limits<double>::infinity();
