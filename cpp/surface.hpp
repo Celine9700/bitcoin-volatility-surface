@@ -174,3 +174,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
     Vec best{};
     double least = std::numeric_limits<double>::infinity();
     for (const double skew : {-0.4, 0.0, 0.4})
+        for (const double width : {0.05, 0.3}) {
