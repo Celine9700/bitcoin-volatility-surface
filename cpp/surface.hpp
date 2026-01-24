@@ -177,3 +177,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
         for (const double width : {0.05, 0.3}) {
             Vec x{std::log(lowest * lowest * years), std::log(0.3 * lowest * std::sqrt(years)), skew, 0, std::log(width)};
             for (const double size : {0.3, 0.1, 0.03}) x = minimise(loss, x, size, 600);  // restarts escape a flat simplex
+            if (const double l = loss(x); l < least) least = l, best = x;
