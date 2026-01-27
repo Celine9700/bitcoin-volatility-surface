@@ -182,4 +182,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
     return decode(best);
 }
 
-}  // namespace surface
+struct Errors {
