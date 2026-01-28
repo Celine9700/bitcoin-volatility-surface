@@ -184,3 +184,4 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
 
 struct Errors {
     std::size_t quotes{};
+    double rmse_vol{}, worst_vol{}, rmse_price{};  // price as a fraction of the forward
