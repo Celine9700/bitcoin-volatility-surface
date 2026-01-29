@@ -186,3 +186,7 @@ struct Errors {
     std::size_t quotes{};
     double rmse_vol{}, worst_vol{}, rmse_price{};  // price as a fraction of the forward
     double inside{};                               // share of quotes whose model price lies between bid and ask
+};
+
+inline Errors errors(const Svi& s, const std::vector<Point>& points, double years) {
+    Errors e;
