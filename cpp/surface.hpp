@@ -190,3 +190,4 @@ struct Errors {
 
 inline Errors errors(const Svi& s, const std::vector<Point>& points, double years) {
     Errors e;
+    e.quotes = points.size();
