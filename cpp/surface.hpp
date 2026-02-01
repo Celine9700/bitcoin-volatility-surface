@@ -192,3 +192,4 @@ inline Errors errors(const Svi& s, const std::vector<Point>& points, double year
     Errors e;
     e.quotes = points.size();
     if (points.empty()) return e;
+    for (const auto& p : points) {
