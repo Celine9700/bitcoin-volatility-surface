@@ -193,3 +193,4 @@ inline Errors errors(const Svi& s, const std::vector<Point>& points, double year
     e.quotes = points.size();
     if (points.empty()) return e;
     for (const auto& p : points) {
+        const double vol = s.volatility(p.k, years), d = vol - p.vol;
