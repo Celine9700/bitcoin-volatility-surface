@@ -194,3 +194,5 @@ inline Errors errors(const Svi& s, const std::vector<Point>& points, double year
     if (points.empty()) return e;
     for (const auto& p : points) {
         const double vol = s.volatility(p.k, years), d = vol - p.vol;
+        const auto& q = p.quote;
+        const double price = black76::value({q.type, q.forward, q.strike, 1, years}, vol).price / q.forward;
