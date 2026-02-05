@@ -197,3 +197,4 @@ inline Errors errors(const Svi& s, const std::vector<Point>& points, double year
         const auto& q = p.quote;
         const double price = black76::value({q.type, q.forward, q.strike, 1, years}, vol).price / q.forward;
         e.rmse_vol += d * d;
+        e.worst_vol = std::max(e.worst_vol, std::abs(d));
