@@ -199,3 +199,6 @@ inline Errors errors(const Svi& s, const std::vector<Point>& points, double year
         e.rmse_vol += d * d;
         e.worst_vol = std::max(e.worst_vol, std::abs(d));
         e.rmse_price += std::pow(price - (q.bid + q.ask) / 2, 2);
+        e.inside += price >= q.bid && price <= q.ask;
+    }
+    const auto n = static_cast<double>(points.size());
