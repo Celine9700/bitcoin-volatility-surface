@@ -202,3 +202,4 @@ inline Errors errors(const Svi& s, const std::vector<Point>& points, double year
         e.inside += price >= q.bid && price <= q.ask;
     }
     const auto n = static_cast<double>(points.size());
+    e.rmse_vol = std::sqrt(e.rmse_vol / n), e.rmse_price = std::sqrt(e.rmse_price / n), e.inside /= n;
