@@ -204,3 +204,6 @@ inline Errors errors(const Svi& s, const std::vector<Point>& points, double year
     const auto n = static_cast<double>(points.size());
     e.rmse_vol = std::sqrt(e.rmse_vol / n), e.rmse_price = std::sqrt(e.rmse_price / n), e.inside /= n;
     return e;
+}
+
+struct Slice {
