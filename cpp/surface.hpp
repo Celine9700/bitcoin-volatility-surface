@@ -208,3 +208,5 @@ inline Errors errors(const Svi& s, const std::vector<Point>& points, double year
 
 struct Slice {
     std::string expiry;
+    double years, forward;
+    Svi svi;
