@@ -210,3 +210,4 @@ struct Slice {
     std::string expiry;
     double years, forward;
     Svi svi;
+    Arbitrage arbitrage;
