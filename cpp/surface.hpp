@@ -212,3 +212,6 @@ struct Slice {
     Svi svi;
     Arbitrage arbitrage;
     Errors fitted, held_out;  // held out: fit on every other strike, measured on the rest
+};
+
+struct Surface {
