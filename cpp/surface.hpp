@@ -217,3 +217,4 @@ struct Slice {
 struct Surface {
     std::vector<Slice> slices;  // by time to expiry
     std::array<std::size_t, kReasons.size()> counts{};
+    std::vector<std::string> skipped;  // expiries with too few usable quotes
