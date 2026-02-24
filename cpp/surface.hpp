@@ -220,3 +220,4 @@ struct Surface {
     std::vector<std::string> skipped;  // expiries with too few usable quotes
 
     // Between expiries, total variance is linear in time at a fixed k. That keeps it rising.
+    double volatility(double k, double years) const {
