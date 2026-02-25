@@ -221,3 +221,4 @@ struct Surface {
 
     // Between expiries, total variance is linear in time at a fixed k. That keeps it rising.
     double volatility(double k, double years) const {
+        if (slices.empty() || !(years > 0)) throw std::invalid_argument("no surface at this time");
