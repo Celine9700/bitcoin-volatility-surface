@@ -224,3 +224,4 @@ struct Surface {
         if (slices.empty() || !(years > 0)) throw std::invalid_argument("no surface at this time");
         const auto next = std::ranges::lower_bound(slices, years, {}, &Slice::years);
         if (next == slices.end()) throw std::invalid_argument("beyond the last expiry");
+        if (next == slices.begin()) return next->svi.volatility(k, next->years);
