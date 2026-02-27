@@ -226,3 +226,4 @@ struct Surface {
         if (next == slices.end()) throw std::invalid_argument("beyond the last expiry");
         if (next == slices.begin()) return next->svi.volatility(k, next->years);
         const auto prev = std::prev(next);
+        const double t = (years - prev->years) / (next->years - prev->years);
