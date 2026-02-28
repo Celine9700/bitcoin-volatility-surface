@@ -227,3 +227,8 @@ struct Surface {
         if (next == slices.begin()) return next->svi.volatility(k, next->years);
         const auto prev = std::prev(next);
         const double t = (years - prev->years) / (next->years - prev->years);
+        return std::sqrt(((1 - t) * prev->svi.variance(k) + t * next->svi.variance(k)) / years);
+    }
+};
+
+}  // namespace surface
