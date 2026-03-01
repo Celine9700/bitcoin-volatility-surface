@@ -231,4 +231,4 @@ struct Surface {
     }
 };
 
-}  // namespace surface
+inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) {
