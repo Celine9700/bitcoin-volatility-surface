@@ -232,3 +232,4 @@ struct Surface {
 };
 
 inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) {
+    Surface out;
