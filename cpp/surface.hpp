@@ -234,3 +234,4 @@ struct Surface {
 inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) {
     Surface out;
     std::map<std::pair<double, std::string>, std::vector<Point>> by_expiry;
+    for (const auto& q : quotes) {
