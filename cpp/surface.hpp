@@ -236,3 +236,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
     std::map<std::pair<double, std::string>, std::vector<Point>> by_expiry;
     for (const auto& q : quotes) {
         Point p;
+        const Reason r = judge(q, rules, p);
