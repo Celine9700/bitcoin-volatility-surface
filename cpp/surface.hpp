@@ -241,3 +241,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
         if (r == Reason::kept) by_expiry[{q.years, q.expiry}].push_back(p);
     }
     // Go from the last expiry to the first. Long expiries are quoted at far strikes and short ones are not,
+    // so when two curves would cross in the wings, the one that is only extrapolating there gives way.
