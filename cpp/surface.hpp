@@ -239,3 +239,5 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
         const Reason r = judge(q, rules, p);
         ++out.counts[static_cast<std::size_t>(r)];
         if (r == Reason::kept) by_expiry[{q.years, q.expiry}].push_back(p);
+    }
+    // Go from the last expiry to the first. Long expiries are quoted at far strikes and short ones are not,
