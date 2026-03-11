@@ -242,3 +242,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
     }
     // Go from the last expiry to the first. Long expiries are quoted at far strikes and short ones are not,
     // so when two curves would cross in the wings, the one that is only extrapolating there gives way.
+    std::vector<Svi> half;  // the held-out fits form their own surface, so nothing leaks between the two
