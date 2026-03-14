@@ -245,3 +245,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
     std::vector<Svi> half;  // the held-out fits form their own surface, so nothing leaks between the two
     for (auto& [key, points] : by_expiry | std::views::reverse) {
         std::ranges::sort(points, {}, &Point::k);
+        std::vector<Point> train, test;
