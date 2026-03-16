@@ -247,3 +247,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
         std::ranges::sort(points, {}, &Point::k);
         std::vector<Point> train, test;
         for (std::size_t i = 0; i < points.size(); ++i) (i % 2 ? test : train).push_back(points[i]);
+        if (train.size() < 6) {
