@@ -249,3 +249,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
         for (std::size_t i = 0; i < points.size(); ++i) (i % 2 ? test : train).push_back(points[i]);
         if (train.size() < 6) {
             out.skipped.push_back(key.second);
+            continue;
