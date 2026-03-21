@@ -250,3 +250,5 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
         if (train.size() < 6) {
             out.skipped.push_back(key.second);
             continue;
+        }
+        const double years = key.first;
