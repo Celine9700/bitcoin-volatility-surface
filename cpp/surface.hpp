@@ -252,3 +252,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
             continue;
         }
         const double years = key.first;
+        const Svi* after = out.slices.empty() ? nullptr : &out.slices.back().svi;
