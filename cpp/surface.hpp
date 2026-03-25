@@ -254,3 +254,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
         const double years = key.first;
         const Svi* after = out.slices.empty() ? nullptr : &out.slices.back().svi;
         const Svi s = fit(points, years, after);
+        half.push_back(fit(train, years, half.empty() ? nullptr : &half.back()));
