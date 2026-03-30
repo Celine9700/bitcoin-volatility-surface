@@ -259,3 +259,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
                               errors(half.back(), test, years)});
     }
     std::ranges::reverse(out.slices);
+    return out;
