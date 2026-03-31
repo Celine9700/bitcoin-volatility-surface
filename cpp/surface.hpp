@@ -182,4 +182,53 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
     return decode(best);
 }
 
+struct Errors {
+    std::size_t quotes{};
+    double rmse_vol{}, worst_vol{}, rmse_price{};  // price as a fraction of the forward
+    double inside{};                               // share of quotes whose model price lies between bid and ask
+};
+
+inline Errors errors(const Svi& s, const std::vector<Point>& points, double years) {
+    Errors e;
+    e.quotes = points.size();
+    if (points.empty()) return e;
+    for (const auto& p : points) {
+        const double vol = s.volatility(p.k, years), d = vol - p.vol;
+        const auto& q = p.quote;
+        const double price = black76::value({q.type, q.forward, q.strike, 1, years}, vol).price / q.forward;
+        e.rmse_vol += d * d;
+        e.worst_vol = std::max(e.worst_vol, std::abs(d));
+        e.rmse_price += std::pow(price - (q.bid + q.ask) / 2, 2);
+        e.inside += price >= q.bid && price <= q.ask;
+    }
+    const auto n = static_cast<double>(points.size());
+    e.rmse_vol = std::sqrt(e.rmse_vol / n), e.rmse_price = std::sqrt(e.rmse_price / n), e.inside /= n;
+    return e;
+}
+
+struct Slice {
+    std::string expiry;
+    double years, forward;
+    Svi svi;
+    Arbitrage arbitrage;
+    Errors fitted, held_out;  // held out: fit on every other strike, measured on the rest
+};
+
+struct Surface {
+    std::vector<Slice> slices;  // by time to expiry
+    std::array<std::size_t, kReasons.size()> counts{};
+    std::vector<std::string> skipped;  // expiries with too few usable quotes
+
+    // Between expiries, total variance is linear in time at a fixed k. That keeps it rising.
+    double volatility(double k, double years) const {
+        if (slices.empty() || !(years > 0)) throw std::invalid_argument("no surface at this time");
+        const auto next = std::ranges::lower_bound(slices, years, {}, &Slice::years);
+        if (next == slices.end()) throw std::invalid_argument("beyond the last expiry");
+        if (next == slices.begin()) return next->svi.volatility(k, next->years);
+        const auto prev = std::prev(next);
+        const double t = (years - prev->years) / (next->years - prev->years);
+        return std::sqrt(((1 - t) * prev->svi.variance(k) + t * next->svi.variance(k)) / years);
+    }
+};
+
 }  // namespace surface
