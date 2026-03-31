@@ -260,3 +260,6 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
     }
     std::ranges::reverse(out.slices);
     return out;
+}
+
+}  // namespace surface
