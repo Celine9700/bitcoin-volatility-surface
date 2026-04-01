@@ -231,4 +231,35 @@ struct Surface {
     }
 };
 
+inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) {
+    Surface out;
+    std::map<std::pair<double, std::string>, std::vector<Point>> by_expiry;
+    for (const auto& q : quotes) {
+        Point p;
+        const Reason r = judge(q, rules, p);
+        ++out.counts[static_cast<std::size_t>(r)];
+        if (r == Reason::kept) by_expiry[{q.years, q.expiry}].push_back(p);
+    }
+    // Go from the last expiry to the first. Long expiries are quoted at far strikes and short ones are not,
+    // so when two curves would cross in the wings, the one that is only extrapolating there gives way.
+    std::vector<Svi> half;  // the held-out fits form their own surface, so nothing leaks between the two
+    for (auto& [key, points] : by_expiry | std::views::reverse) {
+        std::ranges::sort(points, {}, &Point::k);
+        std::vector<Point> train, test;
+        for (std::size_t i = 0; i < points.size(); ++i) (i % 2 ? test : train).push_back(points[i]);
+        if (train.size() < 6) {
+            out.skipped.push_back(key.second);
+            continue;
+        }
+        const double years = key.first;
+        const Svi* after = out.slices.empty() ? nullptr : &out.slices.back().svi;
+        const Svi s = fit(points, years, after);
+        half.push_back(fit(train, years, half.empty() ? nullptr : &half.back()));
+        out.slices.push_back({key.second, years, points[0].quote.forward, s, check(s, after), errors(s, points, years),
+                              errors(half.back(), test, years)});
+    }
+    std::ranges::reverse(out.slices);
+    return out;
+}
+
 }  // namespace surface
