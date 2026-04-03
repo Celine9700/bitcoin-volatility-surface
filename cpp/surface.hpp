@@ -263,3 +263,4 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
 }
 
 // Riskless trades available in the raw quotes of one expiry, before any model: buy at the ask, sell at the bid.
+struct Executable {
