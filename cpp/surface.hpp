@@ -268,3 +268,4 @@ struct Executable {
 };
 
 inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
+    std::map<std::pair<std::string, Type>, std::map<double, const Quote*>> chains;
