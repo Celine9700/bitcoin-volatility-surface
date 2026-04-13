@@ -273,3 +273,4 @@ inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
         if (q.bid > 0 && q.ask > 0) chains[{q.expiry, q.type}][q.strike] = &q;
     Executable e;
     constexpr double kTiny = 1e-12;
+    for (const auto& [key, chain] : chains) {
