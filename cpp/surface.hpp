@@ -274,3 +274,4 @@ inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
     Executable e;
     constexpr double kTiny = 1e-12;
     for (const auto& [key, chain] : chains) {
+        std::vector<const Quote*> x;
