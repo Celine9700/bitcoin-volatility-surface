@@ -276,3 +276,4 @@ inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
     for (const auto& [key, chain] : chains) {
         std::vector<const Quote*> x;
         for (const auto& [strike, q] : chain) x.push_back(q);
+        const bool call = key.second == Type::call;
