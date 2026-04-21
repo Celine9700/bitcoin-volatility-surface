@@ -279,3 +279,4 @@ inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
         const bool call = key.second == Type::call;
         for (std::size_t i = 0; i + 1 < x.size(); ++i) {
             const Quote &low = *x[i], &high = *x[i + 1];
+            ++e.vertical_tests;  // a call with a lower strike, or a put with a higher one, is worth at least as much
