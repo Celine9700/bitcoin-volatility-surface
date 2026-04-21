@@ -278,3 +278,4 @@ inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
         for (const auto& [strike, q] : chain) x.push_back(q);
         const bool call = key.second == Type::call;
         for (std::size_t i = 0; i + 1 < x.size(); ++i) {
+            const Quote &low = *x[i], &high = *x[i + 1];
