@@ -282,3 +282,4 @@ inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
             ++e.vertical_tests;  // a call with a lower strike, or a put with a higher one, is worth at least as much
             e.vertical += call ? low.ask < high.bid - kTiny : high.ask < low.bid - kTiny;
             if (i + 2 >= x.size()) continue;
+            const Quote& far = *x[i + 2];
