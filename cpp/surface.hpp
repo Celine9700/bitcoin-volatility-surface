@@ -283,3 +283,4 @@ inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
             e.vertical += call ? low.ask < high.bid - kTiny : high.ask < low.bid - kTiny;
             if (i + 2 >= x.size()) continue;
             const Quote& far = *x[i + 2];
+            const double t = (far.strike - high.strike) / (far.strike - low.strike);
