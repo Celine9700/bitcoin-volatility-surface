@@ -286,3 +286,6 @@ inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
             const double t = (far.strike - high.strike) / (far.strike - low.strike);
             ++e.butterfly_tests;
             e.butterfly += t * low.ask + (1 - t) * far.ask < high.bid - kTiny;
+        }
+    }
+    return e;
