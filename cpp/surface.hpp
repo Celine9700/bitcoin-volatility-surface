@@ -289,3 +289,6 @@ inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
         }
     }
     return e;
+}
+
+}  // namespace surface
