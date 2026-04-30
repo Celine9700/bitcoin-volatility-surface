@@ -1,2 +1,3 @@
 // surface < quotes   One quote per line: expiry years forward call|put strike bid ask
 // Prices are fractions of the forward. Writes one JSON object.
+#include "surface.hpp"
