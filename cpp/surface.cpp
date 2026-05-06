@@ -8,3 +8,5 @@
 #include <sstream>
 
 using namespace surface;
+
+int main() try {
