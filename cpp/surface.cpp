@@ -10,3 +10,5 @@
 using namespace surface;
 
 int main() try {
+    std::vector<Quote> quotes;
+    std::string line, type, extra;
