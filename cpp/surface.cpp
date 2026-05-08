@@ -13,3 +13,5 @@ int main() try {
     std::vector<Quote> quotes;
     std::string line, type, extra;
     while (std::getline(std::cin, line)) {
+        Quote q;
+        std::istringstream in(line);
