@@ -15,3 +15,4 @@ int main() try {
     while (std::getline(std::cin, line)) {
         Quote q;
         std::istringstream in(line);
+        if (!(in >> q.expiry >> q.years >> q.forward >> type >> q.strike >> q.bid >> q.ask) || in >> extra ||
