@@ -262,4 +262,33 @@ inline Surface build(const std::vector<Quote>& quotes, const Rules& rules = {}) 
     return out;
 }
 
+// Riskless trades available in the raw quotes of one expiry, before any model: buy at the ask, sell at the bid.
+struct Executable {
+    std::size_t vertical_tests{}, vertical{}, butterfly_tests{}, butterfly{};
+};
+
+inline Executable executable_arbitrage(const std::vector<Quote>& quotes) {
+    std::map<std::pair<std::string, Type>, std::map<double, const Quote*>> chains;
+    for (const auto& q : quotes)
+        if (q.bid > 0 && q.ask > 0) chains[{q.expiry, q.type}][q.strike] = &q;
+    Executable e;
+    constexpr double kTiny = 1e-12;
+    for (const auto& [key, chain] : chains) {
+        std::vector<const Quote*> x;
+        for (const auto& [strike, q] : chain) x.push_back(q);
+        const bool call = key.second == Type::call;
+        for (std::size_t i = 0; i + 1 < x.size(); ++i) {
+            const Quote &low = *x[i], &high = *x[i + 1];
+            ++e.vertical_tests;  // a call with a lower strike, or a put with a higher one, is worth at least as much
+            e.vertical += call ? low.ask < high.bid - kTiny : high.ask < low.bid - kTiny;
+            if (i + 2 >= x.size()) continue;
+            const Quote& far = *x[i + 2];
+            const double t = (far.strike - high.strike) / (far.strike - low.strike);
+            ++e.butterfly_tests;
+            e.butterfly += t * low.ask + (1 - t) * far.ask < high.bid - kTiny;
+        }
+    }
+    return e;
+}
+
 }  // namespace surface
