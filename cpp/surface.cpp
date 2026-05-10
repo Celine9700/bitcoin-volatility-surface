@@ -18,3 +18,4 @@ int main() try {
         if (!(in >> q.expiry >> q.years >> q.forward >> type >> q.strike >> q.bid >> q.ask) || in >> extra ||
             (type != "call" && type != "put") || q.expiry.find_first_of("\"\\") != std::string::npos)
             throw std::invalid_argument("line " + std::to_string(quotes.size() + 1) + " should be: expiry years forward call|put strike bid ask");
+        q.type = type == "call" ? Type::call : Type::put;
