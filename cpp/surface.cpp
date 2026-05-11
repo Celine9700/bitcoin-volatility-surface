@@ -22,3 +22,4 @@ int main() try {
         quotes.push_back(q);
     }
     const auto begin = std::chrono::steady_clock::now();
+    const Surface s = build(quotes);
