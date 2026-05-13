@@ -25,3 +25,5 @@ int main() try {
     const Surface s = build(quotes);
     const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - begin).count();
     const Executable e = executable_arbitrage(quotes);
+    std::printf("{\"quotes\": %zu, \"filters\": {", quotes.size());
+    for (std::size_t i = 0; i < kReasons.size(); ++i) std::printf("%s\"%s\": %zu", i ? ", " : "", kReasons[i], s.counts[i]);
