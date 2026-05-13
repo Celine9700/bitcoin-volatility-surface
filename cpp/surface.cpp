@@ -23,3 +23,5 @@ int main() try {
     }
     const auto begin = std::chrono::steady_clock::now();
     const Surface s = build(quotes);
+    const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - begin).count();
+    const Executable e = executable_arbitrage(quotes);
