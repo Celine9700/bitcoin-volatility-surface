@@ -28,3 +28,5 @@ int main() try {
     std::printf("{\"quotes\": %zu, \"filters\": {", quotes.size());
     for (std::size_t i = 0; i < kReasons.size(); ++i) std::printf("%s\"%s\": %zu", i ? ", " : "", kReasons[i], s.counts[i]);
     std::printf("}, \"raw_quotes\": {\"vertical_tests\": %zu, \"vertical_violations\": %zu, \"butterfly_tests\": %zu, \"butterfly_violations\": %zu}",
+                e.vertical_tests, e.vertical, e.butterfly_tests, e.butterfly);
+    std::printf(", \"skipped\": [");
