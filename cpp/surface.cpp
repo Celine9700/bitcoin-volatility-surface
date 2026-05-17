@@ -30,3 +30,4 @@ int main() try {
     std::printf("}, \"raw_quotes\": {\"vertical_tests\": %zu, \"vertical_violations\": %zu, \"butterfly_tests\": %zu, \"butterfly_violations\": %zu}",
                 e.vertical_tests, e.vertical, e.butterfly_tests, e.butterfly);
     std::printf(", \"skipped\": [");
+    for (std::size_t i = 0; i < s.skipped.size(); ++i) std::printf("%s\"%s\"", i ? ", " : "", s.skipped[i].c_str());
