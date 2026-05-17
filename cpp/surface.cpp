@@ -31,3 +31,5 @@ int main() try {
                 e.vertical_tests, e.vertical, e.butterfly_tests, e.butterfly);
     std::printf(", \"skipped\": [");
     for (std::size_t i = 0; i < s.skipped.size(); ++i) std::printf("%s\"%s\"", i ? ", " : "", s.skipped[i].c_str());
+    std::printf("], \"fit_ms\": %.1f, \"slices\": [", ms);
+    const auto print = [](const char* name, const Errors& x) {
