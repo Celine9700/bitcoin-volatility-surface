@@ -33,3 +33,4 @@ int main() try {
     for (std::size_t i = 0; i < s.skipped.size(); ++i) std::printf("%s\"%s\"", i ? ", " : "", s.skipped[i].c_str());
     std::printf("], \"fit_ms\": %.1f, \"slices\": [", ms);
     const auto print = [](const char* name, const Errors& x) {
+        std::printf(", \"%s\": {\"quotes\": %zu, \"rmse_vol\": %.6g, \"worst_vol\": %.6g, \"rmse_price\": %.6g, \"inside_spread\": %.4f}",
