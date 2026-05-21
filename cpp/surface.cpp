@@ -34,3 +34,6 @@ int main() try {
     std::printf("], \"fit_ms\": %.1f, \"slices\": [", ms);
     const auto print = [](const char* name, const Errors& x) {
         std::printf(", \"%s\": {\"quotes\": %zu, \"rmse_vol\": %.6g, \"worst_vol\": %.6g, \"rmse_price\": %.6g, \"inside_spread\": %.4f}",
+                    name, x.quotes, x.rmse_vol, x.worst_vol, x.rmse_price, x.inside);
+    };
+    for (std::size_t i = 0; i < s.slices.size(); ++i) {
