@@ -37,3 +37,4 @@ int main() try {
                     name, x.quotes, x.rmse_vol, x.worst_vol, x.rmse_price, x.inside);
     };
     for (std::size_t i = 0; i < s.slices.size(); ++i) {
+        const Slice& x = s.slices[i];
