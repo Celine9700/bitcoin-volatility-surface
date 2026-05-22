@@ -38,3 +38,5 @@ int main() try {
     };
     for (std::size_t i = 0; i < s.slices.size(); ++i) {
         const Slice& x = s.slices[i];
+        std::printf("%s\n{\"expiry\": \"%s\", \"years\": %.8f, \"forward\": %.2f, \"a\": %.10g, \"b\": %.10g, \"rho\": %.10g, \"m\": %.10g, "
+                    "\"sigma\": %.10g, \"vol_at_forward\": %.6f, \"least_density\": %.6g, \"wing_slope\": %.6g, \"arbitrage_free\": %s",
