@@ -40,3 +40,4 @@ int main() try {
         const Slice& x = s.slices[i];
         std::printf("%s\n{\"expiry\": \"%s\", \"years\": %.8f, \"forward\": %.2f, \"a\": %.10g, \"b\": %.10g, \"rho\": %.10g, \"m\": %.10g, "
                     "\"sigma\": %.10g, \"vol_at_forward\": %.6f, \"least_density\": %.6g, \"wing_slope\": %.6g, \"arbitrage_free\": %s",
+                    i ? "," : "", x.expiry.c_str(), x.years, x.forward, x.svi.a, x.svi.b, x.svi.rho, x.svi.m, x.svi.sigma,
