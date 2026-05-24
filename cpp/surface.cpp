@@ -41,3 +41,5 @@ int main() try {
         std::printf("%s\n{\"expiry\": \"%s\", \"years\": %.8f, \"forward\": %.2f, \"a\": %.10g, \"b\": %.10g, \"rho\": %.10g, \"m\": %.10g, "
                     "\"sigma\": %.10g, \"vol_at_forward\": %.6f, \"least_density\": %.6g, \"wing_slope\": %.6g, \"arbitrage_free\": %s",
                     i ? "," : "", x.expiry.c_str(), x.years, x.forward, x.svi.a, x.svi.b, x.svi.rho, x.svi.m, x.svi.sigma,
+                    x.svi.volatility(0, x.years), x.arbitrage.least_density, x.arbitrage.wing_slope, x.arbitrage.free() ? "true" : "false");
+        if (i + 1 < s.slices.size()) std::printf(", \"least_calendar\": %.6g", x.arbitrage.least_calendar);  // to the next expiry
