@@ -44,3 +44,5 @@ int main() try {
                     x.svi.volatility(0, x.years), x.arbitrage.least_density, x.arbitrage.wing_slope, x.arbitrage.free() ? "true" : "false");
         if (i + 1 < s.slices.size()) std::printf(", \"least_calendar\": %.6g", x.arbitrage.least_calendar);  // to the next expiry
         print("fitted", x.fitted);
+        print("held_out", x.held_out);
+        std::printf("}");
