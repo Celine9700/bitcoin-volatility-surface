@@ -46,3 +46,5 @@ int main() try {
         print("fitted", x.fitted);
         print("held_out", x.held_out);
         std::printf("}");
+    }
+    std::printf("]}\n");
