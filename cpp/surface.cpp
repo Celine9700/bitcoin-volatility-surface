@@ -48,3 +48,5 @@ int main() try {
         std::printf("}");
     }
     std::printf("]}\n");
+    return std::fflush(stdout) == 0 ? 0 : 1;
+} catch (const std::exception& e) {
