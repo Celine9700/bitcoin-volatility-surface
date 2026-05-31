@@ -50,3 +50,6 @@ int main() try {
     std::printf("]}\n");
     return std::fflush(stdout) == 0 ? 0 : 1;
 } catch (const std::exception& e) {
+    std::cerr << "surface: " << e.what() << '\n';
+    return 1;
+}
