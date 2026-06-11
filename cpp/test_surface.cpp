@@ -12,3 +12,10 @@ void expect(bool ok, const char* what) {
     if (ok) return;
     ++failures;
     std::printf("FAILED %s\n", what);
+}
+
+const Svi kNear{0.004, 0.05, -0.3, 0.01, 0.12}, kFar{0.03, 0.12, -0.25, 0.02, 0.25};
+
+// Quotes priced from a known curve, `spread` wide in relative terms, with alternating noise in volatility.
+std::vector<Quote> invent(const char* expiry, double years, const Svi& s, double spread, double noise = 0) {
+    std::vector<Quote> out;
