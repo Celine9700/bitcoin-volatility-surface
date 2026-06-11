@@ -19,3 +19,6 @@ const Svi kNear{0.004, 0.05, -0.3, 0.01, 0.12}, kFar{0.03, 0.12, -0.25, 0.02, 0.
 // Quotes priced from a known curve, `spread` wide in relative terms, with alternating noise in volatility.
 std::vector<Quote> invent(const char* expiry, double years, const Svi& s, double spread, double noise = 0) {
     std::vector<Quote> out;
+    const double f = 90000;
+    int i = 0;
+    for (double k = -0.6; k < 0.601; k += 0.05) {
