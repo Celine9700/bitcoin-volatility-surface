@@ -22,3 +22,7 @@ std::vector<Quote> invent(const char* expiry, double years, const Svi& s, double
     const double f = 90000;
     int i = 0;
     for (double k = -0.6; k < 0.601; k += 0.05) {
+        const double strike = f * std::exp(k), vol = s.volatility(k, years) + (++i % 2 ? noise : -noise);
+        for (const Type t : {Type::call, Type::put}) {
+            const double price = black76::value({t, f, strike, 1, years}, vol).price / f;
+            out.push_back({expiry, years, f, t, strike, price * (1 - spread / 2), price * (1 + spread / 2)});
