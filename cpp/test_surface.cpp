@@ -26,3 +26,11 @@ std::vector<Quote> invent(const char* expiry, double years, const Svi& s, double
         for (const Type t : {Type::call, Type::put}) {
             const double price = black76::value({t, f, strike, 1, years}, vol).price / f;
             out.push_back({expiry, years, f, t, strike, price * (1 - spread / 2), price * (1 + spread / 2)});
+        }
+    }
+    return out;
+}
+
+std::vector<Quote> both(double noise = 0) {
+    auto q = invent("near", 0.1, kNear, 0.02, noise);
+    for (const auto& x : invent("far", 0.5, kFar, 0.02, noise)) q.push_back(x);
