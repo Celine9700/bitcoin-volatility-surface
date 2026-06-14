@@ -34,3 +34,9 @@ std::vector<Quote> invent(const char* expiry, double years, const Svi& s, double
 std::vector<Quote> both(double noise = 0) {
     auto q = invent("near", 0.1, kNear, 0.02, noise);
     for (const auto& x : invent("far", 0.5, kFar, 0.02, noise)) q.push_back(x);
+    return q;
+}
+
+void formulas() {
+    for (double k = -1; k <= 1; k += 0.13) {
+        const double h = 1e-5;
