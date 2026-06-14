@@ -40,3 +40,6 @@ std::vector<Quote> both(double noise = 0) {
 void formulas() {
     for (double k = -1; k <= 1; k += 0.13) {
         const double h = 1e-5;
+        expect(std::abs(kFar.slope(k) - (kFar.variance(k + h) - kFar.variance(k - h)) / (2 * h)) < 1e-9, "slope");
+        expect(std::abs(kFar.curvature(k) - (kFar.slope(k + h) - kFar.slope(k - h)) / (2 * h)) < 1e-8, "curvature");
+        // The factor must match the second derivative of call prices, which uses only the pricer.
