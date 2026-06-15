@@ -43,3 +43,8 @@ void formulas() {
         expect(std::abs(kFar.slope(k) - (kFar.variance(k + h) - kFar.variance(k - h)) / (2 * h)) < 1e-9, "slope");
         expect(std::abs(kFar.curvature(k) - (kFar.slope(k + h) - kFar.slope(k - h)) / (2 * h)) < 1e-8, "curvature");
         // The factor must match the second derivative of call prices, which uses only the pricer.
+        const double e = 1e-3, years = 0.5;
+        const auto call = [&](double strike) {
+            return black76::value({Type::call, 1, strike, 1, years}, kFar.volatility(std::log(strike), years)).price;
+        };
+        const double strike = std::exp(k), w = kFar.variance(k);
