@@ -48,3 +48,10 @@ void formulas() {
             return black76::value({Type::call, 1, strike, 1, years}, kFar.volatility(std::log(strike), years)).price;
         };
         const double strike = std::exp(k), w = kFar.variance(k);
+        const double direct = (call(strike + e) - 2 * call(strike) + call(strike - e)) / (e * e);
+        const double d2 = -k / std::sqrt(w) - std::sqrt(w) / 2;
+        expect(std::abs(direct - kFar.density_factor(k) * black76::density(d2) / (strike * std::sqrt(w))) < 2e-4, "density");
+    }
+}
+
+void arbitrage_is_found() {
