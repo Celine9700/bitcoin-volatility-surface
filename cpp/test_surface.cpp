@@ -59,3 +59,7 @@ void arbitrage_is_found() {
     const Svi vogt{-0.0410, 0.1331, 0.3060, 0.3586, 0.4153};
     expect(check(vogt, nullptr).least_density < 0 && !check(vogt, nullptr).free(), "butterfly arbitrage");
     expect(check(kFar, nullptr).free() && check(kNear, &kFar).free(), "clean curves pass");
+    expect(!check(kFar, &kNear).free(), "calendar arbitrage");
+    expect(!check({0.01, 1.5, 0.5, 0, 0.1}, nullptr).free(), "wing too steep");
+
+    auto q = both();
