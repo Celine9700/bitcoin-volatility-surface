@@ -55,3 +55,7 @@ void formulas() {
 }
 
 void arbitrage_is_found() {
+    // A known curve with positive variance everywhere and a negative density (Gatheral and Jacquier, 2014, example 3.1).
+    const Svi vogt{-0.0410, 0.1331, 0.3060, 0.3586, 0.4153};
+    expect(check(vogt, nullptr).least_density < 0 && !check(vogt, nullptr).free(), "butterfly arbitrage");
+    expect(check(kFar, nullptr).free() && check(kNear, &kFar).free(), "clean curves pass");
