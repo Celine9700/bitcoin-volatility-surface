@@ -63,3 +63,7 @@ void arbitrage_is_found() {
     expect(!check({0.01, 1.5, 0.5, 0, 0.1}, nullptr).free(), "wing too steep");
 
     auto q = both();
+    expect(executable_arbitrage(q).vertical == 0 && executable_arbitrage(q).butterfly == 0, "clean quotes pass");
+    q[20].bid = q[18].ask * 1.5, q[20].ask = q[20].bid * 1.02;  // a call now sells above the cheaper strike's ask
+    const Executable e = executable_arbitrage(q);
+    expect(e.vertical >= 1 && e.butterfly >= 1, "riskless trades in raw quotes");
