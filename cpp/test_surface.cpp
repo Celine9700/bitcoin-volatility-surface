@@ -67,3 +67,9 @@ void arbitrage_is_found() {
     q[20].bid = q[18].ask * 1.5, q[20].ask = q[20].bid * 1.02;  // a call now sells above the cheaper strike's ask
     const Executable e = executable_arbitrage(q);
     expect(e.vertical >= 1 && e.butterfly >= 1, "riskless trades in raw quotes");
+}
+
+void known_surface_is_recovered() {
+    const Surface s = build(both());
+    expect(s.slices.size() == 2 && s.skipped.empty(), "two expiries");
+    for (const auto& x : s.slices) {
