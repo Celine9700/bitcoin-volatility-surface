@@ -73,3 +73,8 @@ void known_surface_is_recovered() {
     const Surface s = build(both());
     expect(s.slices.size() == 2 && s.skipped.empty(), "two expiries");
     for (const auto& x : s.slices) {
+        expect(x.fitted.worst_vol < 2e-4 && x.held_out.worst_vol < 5e-4, "exact quotes are matched");
+        expect(x.fitted.inside == 1 && x.held_out.inside == 1, "prices inside the spread");
+        expect(x.arbitrage.free(), "recovered surface is free of arbitrage");
+    }
+    const double middle = s.volatility(0.1, 0.3), a = kNear.variance(0.1), b = kFar.variance(0.1);
