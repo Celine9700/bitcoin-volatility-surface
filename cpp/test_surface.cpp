@@ -81,3 +81,9 @@ void known_surface_is_recovered() {
     expect(std::abs(middle * middle * 0.3 - (a + b) / 2) < 1e-4, "halfway in time is halfway in variance");
     bool threw = false;
     try { (void)s.volatility(0, 2); } catch (const std::invalid_argument&) { threw = true; }
+    expect(threw, "no guess beyond the last expiry");
+}
+
+void bad_quotes_do_not_create_arbitrage() {
+    // The later expiry is quoted with less total variance than the earlier one. No honest fit can match both.
+    auto q = invent("near", 0.1, kNear, 0.02, 0.01);
