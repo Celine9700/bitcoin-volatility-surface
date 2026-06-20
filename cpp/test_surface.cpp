@@ -78,3 +78,6 @@ void known_surface_is_recovered() {
         expect(x.arbitrage.free(), "recovered surface is free of arbitrage");
     }
     const double middle = s.volatility(0.1, 0.3), a = kNear.variance(0.1), b = kFar.variance(0.1);
+    expect(std::abs(middle * middle * 0.3 - (a + b) / 2) < 1e-4, "halfway in time is halfway in variance");
+    bool threw = false;
+    try { (void)s.volatility(0, 2); } catch (const std::invalid_argument&) { threw = true; }
