@@ -87,3 +87,7 @@ void known_surface_is_recovered() {
 void bad_quotes_do_not_create_arbitrage() {
     // The later expiry is quoted with less total variance than the earlier one. No honest fit can match both.
     auto q = invent("near", 0.1, kNear, 0.02, 0.01);
+    Svi low = kNear;
+    low.a -= 0.003;
+    for (const auto& x : invent("far", 0.12, low, 0.02, 0.01)) q.push_back(x);
+    const Surface s = build(q);
