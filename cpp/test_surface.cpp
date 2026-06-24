@@ -91,3 +91,9 @@ void bad_quotes_do_not_create_arbitrage() {
     low.a -= 0.003;
     for (const auto& x : invent("far", 0.12, low, 0.02, 0.01)) q.push_back(x);
     const Surface s = build(q);
+    expect(s.slices.size() == 2, "both fitted");
+    for (const auto& x : s.slices) expect(x.arbitrage.free(), "noisy quotes still give a clean surface");
+    expect(s.slices[0].fitted.rmse_vol + s.slices[1].fitted.rmse_vol > 0.01, "the conflict shows up as pricing error");
+}
+
+// A short expiry quoted only near the forward must not push up a later one that is quoted at far strikes.
