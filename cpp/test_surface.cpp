@@ -97,3 +97,6 @@ void bad_quotes_do_not_create_arbitrage() {
 }
 
 // A short expiry quoted only near the forward must not push up a later one that is quoted at far strikes.
+void short_wings_give_way() {
+    std::vector<Quote> q;
+    const Svi steep{0.001, 0.15, 0, 0, 0.05};
