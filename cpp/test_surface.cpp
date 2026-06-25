@@ -100,3 +100,7 @@ void bad_quotes_do_not_create_arbitrage() {
 void short_wings_give_way() {
     std::vector<Quote> q;
     const Svi steep{0.001, 0.15, 0, 0, 0.05};
+    for (const auto& x : invent("near", 0.05, steep, 0.02))
+        if (std::abs(std::log(x.strike / x.forward)) < 0.36) q.push_back(x);
+    for (const auto& x : invent("far", 0.5, kFar, 0.02)) q.push_back(x);
+    expect(steep.variance(1.5) > kFar.variance(1.5), "the extrapolated curves cross");
