@@ -104,3 +104,7 @@ void short_wings_give_way() {
         if (std::abs(std::log(x.strike / x.forward)) < 0.36) q.push_back(x);
     for (const auto& x : invent("far", 0.5, kFar, 0.02)) q.push_back(x);
     expect(steep.variance(1.5) > kFar.variance(1.5), "the extrapolated curves cross");
+    const Surface s = build(q);
+    expect(s.slices.size() == 2, "both expiries fitted");
+    if (s.slices.size() != 2) return;
+    expect(s.slices[0].arbitrage.free() && s.slices[1].arbitrage.free(), "no crossing after the fit");
