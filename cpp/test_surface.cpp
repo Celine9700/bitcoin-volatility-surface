@@ -114,3 +114,6 @@ void short_wings_give_way() {
 void filters() {
     const double years = 0.25, f = 100000;
     const Quote good{"x", years, f, Type::call, 110000, 0.050, 0.052};
+    const auto reason = [&](auto change) {
+        Quote q = good;
+        change(q);
