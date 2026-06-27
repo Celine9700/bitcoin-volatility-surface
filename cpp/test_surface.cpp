@@ -108,3 +108,9 @@ void short_wings_give_way() {
     expect(s.slices.size() == 2, "both expiries fitted");
     if (s.slices.size() != 2) return;
     expect(s.slices[0].arbitrage.free() && s.slices[1].arbitrage.free(), "no crossing after the fit");
+    expect(s.slices[1].fitted.worst_vol < 2e-4, "the well quoted expiry is untouched");
+}
+
+void filters() {
+    const double years = 0.25, f = 100000;
+    const Quote good{"x", years, f, Type::call, 110000, 0.050, 0.052};
