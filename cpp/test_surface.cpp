@@ -117,3 +117,8 @@ void filters() {
     const auto reason = [&](auto change) {
         Quote q = good;
         change(q);
+        Point p;
+        return judge(q, {}, p);
+    };
+    expect(reason([](Quote&) {}) == Reason::kept, "good quote");
+    expect(reason([](Quote& q) { q.bid = 0; }) == Reason::one_sided, "no bid");
