@@ -126,3 +126,7 @@ void filters() {
     expect(reason([](Quote& q) { q.ask = 0.049; }) == Reason::crossed, "crossed");
     expect(reason([](Quote& q) { q.type = Type::put; }) == Reason::in_the_money, "in the money");
     expect(reason([](Quote& q) { q.years = 1.0 / 365; }) == Reason::too_short, "too short");
+    expect(reason([](Quote& q) { q.bid = 0.0004, q.ask = 0.0005; }) == Reason::too_cheap, "too cheap");
+    expect(reason([](Quote& q) { q.ask = 0.08; }) == Reason::too_wide, "too wide");
+    expect(reason([](Quote& q) { q.strike = 400000; }) == Reason::too_far, "too far");
+    expect(reason([](Quote& q) { q.bid = 1.1, q.ask = 1.2; }) == Reason::no_volatility, "above the forward");
