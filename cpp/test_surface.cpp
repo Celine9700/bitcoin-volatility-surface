@@ -133,3 +133,10 @@ void filters() {
     bool threw = false;
     try { (void)reason([](Quote& q) { q.strike = -1; }); } catch (const std::invalid_argument&) { threw = true; }
     expect(threw, "negative strike is an error");
+    const Surface s = build({good, good});
+    expect(s.slices.empty() && s.skipped.size() == 1 && s.counts[0] == 2, "too few quotes to fit");
+}
+
+}  // namespace
+
+int main() {
