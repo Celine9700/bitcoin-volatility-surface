@@ -130,3 +130,6 @@ void filters() {
     expect(reason([](Quote& q) { q.ask = 0.08; }) == Reason::too_wide, "too wide");
     expect(reason([](Quote& q) { q.strike = 400000; }) == Reason::too_far, "too far");
     expect(reason([](Quote& q) { q.bid = 1.1, q.ask = 1.2; }) == Reason::no_volatility, "above the forward");
+    bool threw = false;
+    try { (void)reason([](Quote& q) { q.strike = -1; }); } catch (const std::invalid_argument&) { threw = true; }
+    expect(threw, "negative strike is an error");
