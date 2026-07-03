@@ -140,3 +140,7 @@ void filters() {
 }  // namespace
 
 int main() {
+    formulas();
+    arbitrage_is_found();
+    known_surface_is_recovered();
+    bad_quotes_do_not_create_arbitrage();
