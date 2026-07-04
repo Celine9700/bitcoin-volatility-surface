@@ -144,3 +144,8 @@ int main() {
     arbitrage_is_found();
     known_surface_is_recovered();
     bad_quotes_do_not_create_arbitrage();
+    short_wings_give_way();
+    filters();
+    std::printf(failures ? "%d checks failed\n" : "all checks passed\n", failures);
+    return failures != 0;
+}
