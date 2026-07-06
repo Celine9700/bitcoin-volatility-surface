@@ -2,3 +2,4 @@
 
   python deribit.py fetch            save every quote as it is now to cache/, with a digest
   python deribit.py fit <file>       run the C++ fit and write reports/surface.json
+  python deribit.py plot             draw reports/surface.png from that report
