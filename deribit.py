@@ -6,3 +6,5 @@
 
 The snapshot itself is not in the repository. The report holds its digest, the fitted curves and the errors.
 """
+from datetime import UTC, datetime
+import hashlib
