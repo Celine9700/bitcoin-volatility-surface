@@ -14,3 +14,6 @@ import re
 import statistics
 import subprocess
 import sys
+from urllib.request import urlopen
+
+HERE = Path(__file__).resolve().parent
