@@ -17,3 +17,5 @@ import sys
 from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
+URL = "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option"
+REPORT = HERE / "reports" / "surface.json"
