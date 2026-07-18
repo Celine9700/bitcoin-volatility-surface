@@ -20,3 +20,7 @@ HERE = Path(__file__).resolve().parent
 URL = "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option"
 REPORT = HERE / "reports" / "surface.json"
 YEAR = 365 * 86400
+
+
+def expiry_time(code):
+    return datetime.strptime(code, "%d%b%y").replace(hour=8, tzinfo=UTC)  # Deribit options expire at 08:00 UTC
