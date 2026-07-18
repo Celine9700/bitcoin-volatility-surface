@@ -24,3 +24,7 @@ YEAR = 365 * 86400
 
 def expiry_time(code):
     return datetime.strptime(code, "%d%b%y").replace(hour=8, tzinfo=UTC)  # Deribit options expire at 08:00 UTC
+
+
+def quotes(reply):
+    """Rows for the C++ program. A side with no quote becomes zero, which the filter counts as one-sided."""
