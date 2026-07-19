@@ -28,3 +28,4 @@ def expiry_time(code):
 
 def quotes(reply):
     """Rows for the C++ program. A side with no quote becomes zero, which the filter counts as one-sided."""
+    now, rows = reply["usOut"] / 1e6, []
