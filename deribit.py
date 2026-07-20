@@ -29,3 +29,5 @@ def expiry_time(code):
 def quotes(reply):
     """Rows for the C++ program. A side with no quote becomes zero, which the filter counts as one-sided."""
     now, rows = reply["usOut"] / 1e6, []
+    for x in reply["result"]:
+        name = re.fullmatch(r"BTC-(\d{1,2}[A-Z]{3}\d{2})-(\d+)-([CP])", x["instrument_name"])
