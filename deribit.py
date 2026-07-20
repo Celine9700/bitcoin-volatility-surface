@@ -31,3 +31,5 @@ def quotes(reply):
     now, rows = reply["usOut"] / 1e6, []
     for x in reply["result"]:
         name = re.fullmatch(r"BTC-(\d{1,2}[A-Z]{3}\d{2})-(\d+)-([CP])", x["instrument_name"])
+        if not name:
+            raise ValueError(f"Unexpected instrument {x['instrument_name']}")
