@@ -34,3 +34,5 @@ def quotes(reply):
         if not name:
             raise ValueError(f"Unexpected instrument {x['instrument_name']}")
         code, strike, kind = name.groups()
+        years = (expiry_time(code).timestamp() - now) / YEAR
+        if years > 0:
