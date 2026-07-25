@@ -33,3 +33,4 @@ def quotes(reply):
         name = re.fullmatch(r"BTC-(\d{1,2}[A-Z]{3}\d{2})-(\d+)-([CP])", x["instrument_name"])
         if not name:
             raise ValueError(f"Unexpected instrument {x['instrument_name']}")
+        code, strike, kind = name.groups()
