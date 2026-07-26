@@ -36,3 +36,5 @@ def quotes(reply):
         code, strike, kind = name.groups()
         years = (expiry_time(code).timestamp() - now) / YEAR
         if years > 0:
+            rows.append((code, years, float(x["underlying_price"]), "call" if kind == "C" else "put", float(strike),
+                         x["bid_price"] or 0.0, x["ask_price"] or 0.0))
