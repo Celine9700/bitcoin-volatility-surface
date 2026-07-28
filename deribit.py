@@ -38,3 +38,4 @@ def quotes(reply):
         if years > 0:
             rows.append((code, years, float(x["underlying_price"]), "call" if kind == "C" else "put", float(strike),
                          x["bid_price"] or 0.0, x["ask_price"] or 0.0))
+    # One forward per expiry. The exchange updates instruments one by one, so copies can differ slightly.
