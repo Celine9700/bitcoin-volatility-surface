@@ -39,3 +39,5 @@ def quotes(reply):
             rows.append((code, years, float(x["underlying_price"]), "call" if kind == "C" else "put", float(strike),
                          x["bid_price"] or 0.0, x["ask_price"] or 0.0))
     # One forward per expiry. The exchange updates instruments one by one, so copies can differ slightly.
+    forward = {c: statistics.median(r[2] for r in rows if r[0] == c) for c in {r[0] for r in rows}}
+    return [(r[0], r[1], forward[r[0]], *r[3:]) for r in rows]
