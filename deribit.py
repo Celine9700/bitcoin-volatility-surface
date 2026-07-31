@@ -41,3 +41,7 @@ def quotes(reply):
     # One forward per expiry. The exchange updates instruments one by one, so copies can differ slightly.
     forward = {c: statistics.median(r[2] for r in rows if r[0] == c) for c in {r[0] for r in rows}}
     return [(r[0], r[1], forward[r[0]], *r[3:]) for r in rows]
+
+
+def surface(rows):
+    program = next(p for p in (HERE / "build" / "surface.exe", HERE / "build" / "surface") if p.exists())
