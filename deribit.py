@@ -1,0 +1,64 @@
+"""Fit the surface to one public snapshot of Deribit's bitcoin options.
+
+  python deribit.py fetch            save every quote as it is now to cache/, with a digest
+  python deribit.py fit <file>       run the C++ fit and write reports/surface.json
+  python deribit.py plot             draw reports/surface.png from that report
+
+The snapshot itself is not in the repository. The report holds its digest, the fitted curves and the errors.
+"""
+from datetime import UTC, datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+import statistics
+import subprocess
+import sys
+from urllib.request import urlopen
+
+HERE = Path(__file__).resolve().parent
+URL = "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option"
+REPORT = HERE / "reports" / "surface.json"
+YEAR = 365 * 86400
+
+
+def expiry_time(code):
+    return datetime.strptime(code, "%d%b%y").replace(hour=8, tzinfo=UTC)  # Deribit options expire at 08:00 UTC
+
+
+def quotes(reply):
+    """Rows for the C++ program. A side with no quote becomes zero, which the filter counts as one-sided."""
+    now, rows = reply["usOut"] / 1e6, []
+    for x in reply["result"]:
+        name = re.fullmatch(r"BTC-(\d{1,2}[A-Z]{3}\d{2})-(\d+)-([CP])", x["instrument_name"])
+        if not name:
+            raise ValueError(f"Unexpected instrument {x['instrument_name']}")
+        code, strike, kind = name.groups()
+        years = (expiry_time(code).timestamp() - now) / YEAR
+        if years > 0:
+            rows.append((code, years, float(x["underlying_price"]), "call" if kind == "C" else "put", float(strike),
+                         x["bid_price"] or 0.0, x["ask_price"] or 0.0))
+    # One forward per expiry. The exchange updates instruments one by one, so copies can differ slightly.
+    forward = {c: statistics.median(r[2] for r in rows if r[0] == c) for c in {r[0] for r in rows}}
+    return [(r[0], r[1], forward[r[0]], *r[3:]) for r in rows]
+
+
+def surface(rows):
+    program = next(p for p in (HERE / "build" / "surface.exe", HERE / "build" / "surface") if p.exists())
+    done = subprocess.run([program], input="\n".join(" ".join(map(str, r)) for r in rows), capture_output=True, text=True)
+    if done.returncode:
+        raise RuntimeError(done.stderr.strip())
+    return json.loads(done.stdout)
+
+
+def parity_gap(rows):
+    """Forward implied by calls and puts at the same strike, against the exchange's own, in basis points."""
+    out = {}
+    for code in {r[0] for r in rows}:
+        sides = {k: {r[4]: (r[5] + r[6]) / 2 for r in rows if r[0] == code and r[3] == k and r[5] > 0 and r[6] > 0} for k in ("call", "put")}
+        forward = next(r[2] for r in rows if r[0] == code)
+        near = [s for s in sides["call"].keys() & sides["put"].keys() if abs(s / forward - 1) < 0.1]
+        if near:  # with prices in bitcoin, call - put = 1 - strike / forward
+            implied = [s / (1 - sides["call"][s] + sides["put"][s]) for s in near]
+            out[code] = 1e4 * (statistics.median(implied) / forward - 1)
+    return out
