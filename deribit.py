@@ -45,3 +45,4 @@ def quotes(reply):
 
 def surface(rows):
     program = next(p for p in (HERE / "build" / "surface.exe", HERE / "build" / "surface") if p.exists())
+    done = subprocess.run([program], input="\n".join(" ".join(map(str, r)) for r in rows), capture_output=True, text=True)
