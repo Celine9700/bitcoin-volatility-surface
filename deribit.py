@@ -48,3 +48,7 @@ def surface(rows):
     done = subprocess.run([program], input="\n".join(" ".join(map(str, r)) for r in rows), capture_output=True, text=True)
     if done.returncode:
         raise RuntimeError(done.stderr.strip())
+    return json.loads(done.stdout)
+
+
+def parity_gap(rows):
