@@ -53,3 +53,5 @@ def surface(rows):
 
 def parity_gap(rows):
     """Forward implied by calls and puts at the same strike, against the exchange's own, in basis points."""
+    out = {}
+    for code in {r[0] for r in rows}:
