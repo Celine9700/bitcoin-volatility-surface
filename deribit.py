@@ -55,3 +55,5 @@ def parity_gap(rows):
     """Forward implied by calls and puts at the same strike, against the exchange's own, in basis points."""
     out = {}
     for code in {r[0] for r in rows}:
+        sides = {k: {r[4]: (r[5] + r[6]) / 2 for r in rows if r[0] == code and r[3] == k and r[5] > 0 and r[6] > 0} for k in ("call", "put")}
+        forward = next(r[2] for r in rows if r[0] == code)
