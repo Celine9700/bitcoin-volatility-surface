@@ -58,3 +58,5 @@ def parity_gap(rows):
         sides = {k: {r[4]: (r[5] + r[6]) / 2 for r in rows if r[0] == code and r[3] == k and r[5] > 0 and r[6] > 0} for k in ("call", "put")}
         forward = next(r[2] for r in rows if r[0] == code)
         near = [s for s in sides["call"].keys() & sides["put"].keys() if abs(s / forward - 1) < 0.1]
+        if near:  # with prices in bitcoin, call - put = 1 - strike / forward
+            implied = [s / (1 - sides["call"][s] + sides["put"][s]) for s in near]
