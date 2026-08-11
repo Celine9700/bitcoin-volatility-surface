@@ -60,3 +60,5 @@ def parity_gap(rows):
         near = [s for s in sides["call"].keys() & sides["put"].keys() if abs(s / forward - 1) < 0.1]
         if near:  # with prices in bitcoin, call - put = 1 - strike / forward
             implied = [s / (1 - sides["call"][s] + sides["put"][s]) for s in near]
+            out[code] = 1e4 * (statistics.median(implied) / forward - 1)
+    return out
