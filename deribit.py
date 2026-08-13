@@ -62,3 +62,6 @@ def parity_gap(rows):
             implied = [s / (1 - sides["call"][s] + sides["put"][s]) for s in near]
             out[code] = 1e4 * (statistics.median(implied) / forward - 1)
     return out
+
+
+def fetch():
