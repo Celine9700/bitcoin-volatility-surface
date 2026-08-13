@@ -65,3 +65,4 @@ def parity_gap(rows):
 
 
 def fetch():
+    raw = urlopen(URL, timeout=60).read()
