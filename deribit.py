@@ -66,3 +66,4 @@ def parity_gap(rows):
 
 def fetch():
     raw = urlopen(URL, timeout=60).read()
+    taken = datetime.fromtimestamp(json.loads(raw)["usOut"] / 1e6, UTC)
