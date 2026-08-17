@@ -68,3 +68,4 @@ def fetch():
     raw = urlopen(URL, timeout=60).read()
     taken = datetime.fromtimestamp(json.loads(raw)["usOut"] / 1e6, UTC)
     path = HERE / "cache" / f"deribit-btc-{taken:%Y%m%dT%H%M%SZ}.json"
+    path.parent.mkdir(exist_ok=True)
