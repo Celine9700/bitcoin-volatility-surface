@@ -70,3 +70,4 @@ def fetch():
     path = HERE / "cache" / f"deribit-btc-{taken:%Y%m%dT%H%M%SZ}.json"
     path.parent.mkdir(exist_ok=True)
     path.write_bytes(raw)
+    print(path)
