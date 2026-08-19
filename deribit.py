@@ -71,3 +71,6 @@ def fetch():
     path.parent.mkdir(exist_ok=True)
     path.write_bytes(raw)
     print(path)
+
+
+def fit(path):
