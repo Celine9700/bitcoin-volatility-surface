@@ -74,3 +74,4 @@ def fetch():
 
 
 def fit(path):
+    raw = Path(path).read_bytes()
