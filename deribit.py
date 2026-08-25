@@ -77,3 +77,4 @@ def fit(path):
     raw = Path(path).read_bytes()
     reply = json.loads(raw)
     rows = quotes(reply)
+    result = surface(rows)
