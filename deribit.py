@@ -79,3 +79,4 @@ def fit(path):
     rows = quotes(reply)
     result = surface(rows)
     gaps = parity_gap(rows)
+    for s in result["slices"]:
