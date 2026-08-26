@@ -78,3 +78,4 @@ def fit(path):
     reply = json.loads(raw)
     rows = quotes(reply)
     result = surface(rows)
+    gaps = parity_gap(rows)
