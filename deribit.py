@@ -80,3 +80,4 @@ def fit(path):
     result = surface(rows)
     gaps = parity_gap(rows)
     for s in result["slices"]:
+        s["parity_forward_gap_bp"] = gaps.get(s["expiry"])
