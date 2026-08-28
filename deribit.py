@@ -81,3 +81,4 @@ def fit(path):
     gaps = parity_gap(rows)
     for s in result["slices"]:
         s["parity_forward_gap_bp"] = gaps.get(s["expiry"])
+    total = lambda part, key: sum(s[part][key] * s[part]["quotes"] for s in result["slices"]) / sum(s[part]["quotes"] for s in result["slices"])
