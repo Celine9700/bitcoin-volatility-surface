@@ -84,3 +84,4 @@ def fit(path):
     total = lambda part, key: sum(s[part][key] * s[part]["quotes"] for s in result["slices"]) / sum(s[part]["quotes"] for s in result["slices"])
     pooled = lambda part: {"quotes": sum(s[part]["quotes"] for s in result["slices"]), "inside_spread": total(part, "inside_spread"),
                            "rmse_vol": (sum(s[part]["rmse_vol"] ** 2 * s[part]["quotes"] for s in result["slices"])
+                                        / sum(s[part]["quotes"] for s in result["slices"])) ** 0.5}
