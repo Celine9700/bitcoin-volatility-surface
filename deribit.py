@@ -88,3 +88,4 @@ def fit(path):
     report = {"source": URL, "taken_utc": datetime.fromtimestamp(reply["usOut"] / 1e6, UTC).isoformat(timespec="seconds"),
               "sha256": hashlib.sha256(raw).hexdigest(), "pooled": {k: pooled(k) for k in ("fitted", "held_out")}, **result}
     REPORT.parent.mkdir(exist_ok=True)
+    REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
