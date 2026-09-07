@@ -89,3 +89,4 @@ def fit(path):
               "sha256": hashlib.sha256(raw).hexdigest(), "pooled": {k: pooled(k) for k in ("fitted", "held_out")}, **result}
     REPORT.parent.mkdir(exist_ok=True)
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("taken_utc", "quotes", "filters", "raw_quotes", "skipped", "fit_ms", "pooled")}, indent=1))
