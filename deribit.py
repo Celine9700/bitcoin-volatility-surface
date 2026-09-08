@@ -91,3 +91,4 @@ def fit(path):
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("taken_utc", "quotes", "filters", "raw_quotes", "skipped", "fit_ms", "pooled")}, indent=1))
     for s in result["slices"]:
+        print(f"{s['expiry']:>8} {s['fitted']['quotes']:3} quotes  vol {s['vol_at_forward']:.3f}  rmse {s['fitted']['rmse_vol']:.4f}"
