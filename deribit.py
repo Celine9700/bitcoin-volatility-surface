@@ -90,3 +90,4 @@ def fit(path):
     REPORT.parent.mkdir(exist_ok=True)
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("taken_utc", "quotes", "filters", "raw_quotes", "skipped", "fit_ms", "pooled")}, indent=1))
+    for s in result["slices"]:
