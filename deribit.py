@@ -62,3 +62,34 @@ def parity_gap(rows):
             implied = [s / (1 - sides["call"][s] + sides["put"][s]) for s in near]
             out[code] = 1e4 * (statistics.median(implied) / forward - 1)
     return out
+
+
+def fetch():
+    raw = urlopen(URL, timeout=60).read()
+    taken = datetime.fromtimestamp(json.loads(raw)["usOut"] / 1e6, UTC)
+    path = HERE / "cache" / f"deribit-btc-{taken:%Y%m%dT%H%M%SZ}.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(raw)
+    print(path)
+
+
+def fit(path):
+    raw = Path(path).read_bytes()
+    reply = json.loads(raw)
+    rows = quotes(reply)
+    result = surface(rows)
+    gaps = parity_gap(rows)
+    for s in result["slices"]:
+        s["parity_forward_gap_bp"] = gaps.get(s["expiry"])
+    total = lambda part, key: sum(s[part][key] * s[part]["quotes"] for s in result["slices"]) / sum(s[part]["quotes"] for s in result["slices"])
+    pooled = lambda part: {"quotes": sum(s[part]["quotes"] for s in result["slices"]), "inside_spread": total(part, "inside_spread"),
+                           "rmse_vol": (sum(s[part]["rmse_vol"] ** 2 * s[part]["quotes"] for s in result["slices"])
+                                        / sum(s[part]["quotes"] for s in result["slices"])) ** 0.5}
+    report = {"source": URL, "taken_utc": datetime.fromtimestamp(reply["usOut"] / 1e6, UTC).isoformat(timespec="seconds"),
+              "sha256": hashlib.sha256(raw).hexdigest(), "pooled": {k: pooled(k) for k in ("fitted", "held_out")}, **result}
+    REPORT.parent.mkdir(exist_ok=True)
+    REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("taken_utc", "quotes", "filters", "raw_quotes", "skipped", "fit_ms", "pooled")}, indent=1))
+    for s in result["slices"]:
+        print(f"{s['expiry']:>8} {s['fitted']['quotes']:3} quotes  vol {s['vol_at_forward']:.3f}  rmse {s['fitted']['rmse_vol']:.4f}"
+              f"  held out {s['held_out']['rmse_vol']:.4f}  free of arbitrage {s['arbitrage_free']}")
