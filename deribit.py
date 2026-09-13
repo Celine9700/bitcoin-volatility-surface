@@ -92,3 +92,4 @@ def fit(path):
     print(json.dumps({k: report[k] for k in ("taken_utc", "quotes", "filters", "raw_quotes", "skipped", "fit_ms", "pooled")}, indent=1))
     for s in result["slices"]:
         print(f"{s['expiry']:>8} {s['fitted']['quotes']:3} quotes  vol {s['vol_at_forward']:.3f}  rmse {s['fitted']['rmse_vol']:.4f}"
+              f"  held out {s['held_out']['rmse_vol']:.4f}  free of arbitrage {s['arbitrage_free']}")
