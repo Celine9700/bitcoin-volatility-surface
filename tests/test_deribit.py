@@ -7,3 +7,6 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import deribit
+from test_reference import pricer
+
+NOW = deribit.expiry_time("1JAN27").timestamp() - 40 * 86400
