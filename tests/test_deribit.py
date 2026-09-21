@@ -10,3 +10,6 @@ import deribit
 from test_reference import pricer
 
 NOW = deribit.expiry_time("1JAN27").timestamp() - 40 * 86400
+
+
+def snapshot():
