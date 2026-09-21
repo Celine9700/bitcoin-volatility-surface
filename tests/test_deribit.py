@@ -13,3 +13,4 @@ NOW = deribit.expiry_time("1JAN27").timestamp() - 40 * 86400
 
 
 def snapshot():
+    """Every option has 60% volatility and a 2% spread."""
