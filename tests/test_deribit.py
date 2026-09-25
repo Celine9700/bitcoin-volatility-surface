@@ -16,3 +16,4 @@ def snapshot():
     """Every option has 60% volatility and a 2% spread."""
     out = []
     for code in ("1JAN27", "29JAN27"):
+        years = (deribit.expiry_time(code).timestamp() - NOW) / deribit.YEAR
