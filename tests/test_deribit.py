@@ -17,3 +17,4 @@ def snapshot():
     out = []
     for code in ("1JAN27", "29JAN27"):
         years = (deribit.expiry_time(code).timestamp() - NOW) / deribit.YEAR
+        strikes = [90000 * math.exp(k / 20) for k in range(-10, 11)]
