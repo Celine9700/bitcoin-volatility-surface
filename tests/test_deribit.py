@@ -21,3 +21,4 @@ def snapshot():
         strikes = [round(s) for s in strikes]
         rows = [(kind, 90000, s, 1, years, 0.6) for s in strikes for kind in ("call", "put")]
         for (kind, _, strike, *_), line in zip(rows, pricer("value", rows), strict=True):
+            price = float(line.split()[0]) / 90000
