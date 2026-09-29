@@ -24,3 +24,4 @@ def snapshot():
             price = float(line.split()[0]) / 90000
             out.append({"instrument_name": f"BTC-{code}-{strike}-{kind[0].upper()}", "underlying_price": 90000.0,
                         "bid_price": price * 0.99, "ask_price": price * 1.01})
+    return {"usOut": NOW * 1e6, "result": out}
