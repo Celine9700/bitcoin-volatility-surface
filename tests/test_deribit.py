@@ -28,3 +28,4 @@ def snapshot():
 
 
 def test_flat_volatility_comes_back():
+    rows = deribit.quotes(snapshot())
