@@ -29,3 +29,5 @@ def snapshot():
 
 def test_flat_volatility_comes_back():
     rows = deribit.quotes(snapshot())
+    result = deribit.surface(rows)
+    assert len(result["slices"]) == 2 and result["raw_quotes"]["vertical_violations"] == 0
