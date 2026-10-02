@@ -32,3 +32,4 @@ def test_flat_volatility_comes_back():
     result = deribit.surface(rows)
     assert len(result["slices"]) == 2 and result["raw_quotes"]["vertical_violations"] == 0
     for s in result["slices"]:
+        assert s["vol_at_forward"] == pytest.approx(0.6, abs=1e-3) and s["arbitrage_free"]
