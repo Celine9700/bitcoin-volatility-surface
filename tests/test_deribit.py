@@ -35,3 +35,6 @@ def test_flat_volatility_comes_back():
         assert s["vol_at_forward"] == pytest.approx(0.6, abs=1e-3) and s["arbitrage_free"]
         assert s["held_out"]["inside_spread"] == 1
     assert all(abs(gap) < 0.1 for gap in deribit.parity_gap(rows).values())
+
+
+def test_missing_sides_and_expired_options():
