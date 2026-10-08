@@ -38,3 +38,4 @@ def test_flat_volatility_comes_back():
 
 
 def test_missing_sides_and_expired_options():
+    reply = snapshot()
