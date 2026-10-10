@@ -41,3 +41,4 @@ def test_missing_sides_and_expired_options():
     reply = snapshot()
     reply["result"][0]["bid_price"] = None
     reply["result"].append({"instrument_name": "BTC-6NOV26-90000-C", "underlying_price": 1.0, "bid_price": 1.0, "ask_price": 1.0})
+    rows = deribit.quotes(reply)
