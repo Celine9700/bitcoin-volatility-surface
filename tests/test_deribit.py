@@ -43,3 +43,7 @@ def test_missing_sides_and_expired_options():
     reply["result"].append({"instrument_name": "BTC-6NOV26-90000-C", "underlying_price": 1.0, "bid_price": 1.0, "ask_price": 1.0})
     rows = deribit.quotes(reply)
     assert len(rows) == len(reply["result"]) - 1 and rows[0][5] == 0
+    assert deribit.surface(rows)["filters"]["one_sided"] == 1
+
+
+def test_bad_input_is_an_error():
