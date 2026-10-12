@@ -47,3 +47,4 @@ def test_missing_sides_and_expired_options():
 
 
 def test_bad_input_is_an_error():
+    with pytest.raises(ValueError):
