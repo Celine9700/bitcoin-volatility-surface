@@ -48,3 +48,4 @@ def test_missing_sides_and_expired_options():
 
 def test_bad_input_is_an_error():
     with pytest.raises(ValueError):
+        deribit.quotes({"usOut": NOW * 1e6, "result": [{"instrument_name": "ETH-1JAN27-100-C"}]})
