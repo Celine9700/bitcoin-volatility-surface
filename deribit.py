@@ -104,3 +104,15 @@ def plot():
     fig, ax = plt.subplots(figsize=(8, 4.6))
     k = np.linspace(-0.6, 0.6, 200)
     colours = plt.cm.viridis(np.linspace(0, 0.85, len(r["slices"])))
+    for s, c in zip(r["slices"], colours):
+        w = s["a"] + s["b"] * (s["rho"] * (k - s["m"]) + np.hypot(k - s["m"], s["sigma"]))
+        ax.plot(k, 100 * np.sqrt(w / s["years"]), color=c, label=s["expiry"])
+    ax.set(xlabel="log(strike / forward)", ylabel="Implied volatility, %", title=f"Bitcoin option volatility, {r['taken_utc'][:16].replace('T', ' ')} UTC")
+    ax.legend(ncol=2, fontsize=8, frameon=False)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(REPORT.with_suffix(".png"), dpi=140, bbox_inches="tight")
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args in (["fetch"], ["plot"]):
