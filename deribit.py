@@ -93,3 +93,14 @@ def fit(path):
     for s in result["slices"]:
         print(f"{s['expiry']:>8} {s['fitted']['quotes']:3} quotes  vol {s['vol_at_forward']:.3f}  rmse {s['fitted']['rmse_vol']:.4f}"
               f"  held out {s['held_out']['rmse_vol']:.4f}  free of arbitrage {s['arbitrage_free']}")
+
+
+def plot():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    r = json.loads(REPORT.read_text(encoding="utf-8"))
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    k = np.linspace(-0.6, 0.6, 200)
+    colours = plt.cm.viridis(np.linspace(0, 0.85, len(r["slices"])))
