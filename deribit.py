@@ -116,3 +116,8 @@ def plot():
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args in (["fetch"], ["plot"]):
+        globals()[args[0]]()
+    elif len(args) == 2 and args[0] == "fit":
+        fit(args[1])
+    else:
+        raise SystemExit(__doc__)
