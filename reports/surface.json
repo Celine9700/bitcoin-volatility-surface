@@ -4,3 +4,16 @@
   "sha256": "6fdf562c51e393b90e658018aba33fdda2f3ef999feefc79abc2f98a7cf041c4",
   "pooled": {
     "fitted": {
+      "quotes": 347,
+      "inside_spread": 0.8415080691642652,
+      "rmse_vol": 0.004540693215164087
+    },
+    "held_out": {
+      "quotes": 171,
+      "inside_spread": 0.8245736842105262,
+      "rmse_vol": 0.00481119558757093
+    }
+  },
+  "quotes": 1064,
+  "filters": {
+    "kept": 347,
