@@ -17,3 +17,14 @@
   "quotes": 1064,
   "filters": {
     "kept": 347,
+    "one_sided": 96,
+    "crossed": 0,
+    "in_the_money": 509,
+    "too_short": 24,
+    "too_cheap": 20,
+    "too_wide": 61,
+    "too_far": 7,
+    "no_volatility": 0
+  },
+  "raw_quotes": {
+    "vertical_tests": 942,
