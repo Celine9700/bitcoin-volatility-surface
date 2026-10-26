@@ -49,3 +49,14 @@
       "wing_slope": 0.0336809,
       "arbitrage_free": true,
       "least_calendar": 0.000520246,
+      "fitted": {
+        "quotes": 12,
+        "rmse_vol": 0.00282468,
+        "worst_vol": 0.00504618,
+        "rmse_price": 6.85223e-05,
+        "inside_spread": 1.0
+      },
+      "held_out": {
+        "quotes": 6,
+        "rmse_vol": 0.00743243,
+        "worst_vol": 0.0152574,
