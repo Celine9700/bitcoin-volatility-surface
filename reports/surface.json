@@ -130,3 +130,13 @@
       "years": 0.03890522,
       "forward": 49222.65,
       "a": -0.0599533692,
+      "b": 0.1451607713,
+      "rho": -0.09997665004,
+      "m": 0.03658230777,
+      "sigma": 0.4975219325,
+      "vol_at_forward": 0.577901,
+      "least_density": 0.0664761,
+      "wing_slope": 0.159673,
+      "arbitrage_free": true,
+      "least_calendar": 3.89069e-06,
+      "fitted": {
