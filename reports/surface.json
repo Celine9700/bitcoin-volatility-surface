@@ -140,3 +140,14 @@
       "arbitrage_free": true,
       "least_calendar": 3.89069e-06,
       "fitted": {
+        "quotes": 17,
+        "rmse_vol": 0.00349568,
+        "worst_vol": 0.0109499,
+        "rmse_price": 0.000135851,
+        "inside_spread": 0.9412
+      },
+      "held_out": {
+        "quotes": 8,
+        "rmse_vol": 0.00338976,
+        "worst_vol": 0.00558772,
+        "rmse_price": 0.000176985,
