@@ -174,3 +174,17 @@
         "rmse_vol": 0.00150086,
         "worst_vol": 0.0028877,
         "rmse_price": 0.000132332,
+        "inside_spread": 1.0
+      },
+      "held_out": {
+        "quotes": 6,
+        "rmse_vol": 0.00235228,
+        "worst_vol": 0.00441903,
+        "rmse_price": 0.000202785,
+        "inside_spread": 1.0
+      },
+      "parity_forward_gap_bp": 1.2427845255791325
+    },
+    {
+      "expiry": "29JAN27",
+      "years": 0.09643946,
