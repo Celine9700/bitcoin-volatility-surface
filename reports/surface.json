@@ -197,3 +197,14 @@
       "vol_at_forward": 0.581161,
       "least_density": 0.0225374,
       "wing_slope": 0.293326,
+      "arbitrage_free": true,
+      "least_calendar": 0.00753179,
+      "fitted": {
+        "quotes": 55,
+        "rmse_vol": 0.00482918,
+        "worst_vol": 0.0183267,
+        "rmse_price": 0.000233901,
+        "inside_spread": 0.8909
+      },
+      "held_out": {
+        "quotes": 27,
