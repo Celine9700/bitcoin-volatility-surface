@@ -208,3 +208,16 @@
       },
       "held_out": {
         "quotes": 27,
+        "rmse_vol": 0.00424673,
+        "worst_vol": 0.00998811,
+        "rmse_price": 0.000272048,
+        "inside_spread": 0.8889
+      },
+      "parity_forward_gap_bp": 1.1784455362118251
+    },
+    {
+      "expiry": "26FEB27",
+      "years": 0.17315179,
+      "forward": 49372.54,
+      "a": -0.4072159255,
+      "b": 0.3869155908,
