@@ -221,3 +221,13 @@
       "forward": 49372.54,
       "a": -0.4072159255,
       "b": 0.3869155908,
+      "rho": 0.05864138886,
+      "m": 0.2989251383,
+      "sigma": 1.182964769,
+      "vol_at_forward": 0.579242,
+      "least_density": 0.001,
+      "wing_slope": 0.409605,
+      "arbitrage_free": true,
+      "least_calendar": 0.0165772,
+      "fitted": {
+        "quotes": 49,
