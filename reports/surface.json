@@ -231,3 +231,14 @@
       "least_calendar": 0.0165772,
       "fitted": {
         "quotes": 49,
+        "rmse_vol": 0.00592487,
+        "worst_vol": 0.0219997,
+        "rmse_price": 0.000406751,
+        "inside_spread": 0.6327
+      },
+      "held_out": {
+        "quotes": 24,
+        "rmse_vol": 0.00625037,
+        "worst_vol": 0.0192811,
+        "rmse_price": 0.000402818,
+        "inside_spread": 0.6667
