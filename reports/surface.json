@@ -255,3 +255,12 @@
       "m": 1.316707207,
       "sigma": 2.120291142,
       "vol_at_forward": 0.580216,
+      "least_density": 0.0351717,
+      "wing_slope": 1.41726,
+      "arbitrage_free": true,
+      "least_calendar": 0.0191197,
+      "fitted": {
+        "quotes": 52,
+        "rmse_vol": 0.00731341,
+        "worst_vol": 0.0266163,
+        "rmse_price": 0.000462467,
