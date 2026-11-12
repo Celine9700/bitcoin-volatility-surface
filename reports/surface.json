@@ -278,3 +278,13 @@
     {
       "expiry": "25JUN27",
       "years": 0.49917919,
+      "forward": 49982.05,
+      "a": -1.628903944,
+      "b": 0.9719370855,
+      "rho": 0.4510341712,
+      "m": 1.433583887,
+      "sigma": 2.043189367,
+      "vol_at_forward": 0.581091,
+      "least_density": 0.0890469,
+      "wing_slope": 1.41031,
+      "arbitrage_free": true,
