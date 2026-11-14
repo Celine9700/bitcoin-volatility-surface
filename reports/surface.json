@@ -288,3 +288,14 @@
       "least_density": 0.0890469,
       "wing_slope": 1.41031,
       "arbitrage_free": true,
+      "least_calendar": 0.0303281,
+      "fitted": {
+        "quotes": 57,
+        "rmse_vol": 0.00297299,
+        "worst_vol": 0.010177,
+        "rmse_price": 0.000293057,
+        "inside_spread": 0.9123
+      },
+      "held_out": {
+        "quotes": 28,
+        "rmse_vol": 0.00250115,
