@@ -312,3 +312,13 @@
       "a": -0.8347859405,
       "b": 0.68384283,
       "rho": 0.3023632816,
+      "m": 0.9926757042,
+      "sigma": 1.599222957,
+      "vol_at_forward": 0.574607,
+      "least_density": 0.138092,
+      "wing_slope": 0.890612,
+      "arbitrage_free": true,
+      "fitted": {
+        "quotes": 60,
+        "rmse_vol": 0.001819,
+        "worst_vol": 0.00742691,
