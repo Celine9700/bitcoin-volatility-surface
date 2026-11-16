@@ -322,3 +322,17 @@
         "quotes": 60,
         "rmse_vol": 0.001819,
         "worst_vol": 0.00742691,
+        "rmse_price": 0.00024541,
+        "inside_spread": 0.9833
+      },
+      "held_out": {
+        "quotes": 30,
+        "rmse_vol": 0.00169632,
+        "worst_vol": 0.00573615,
+        "rmse_price": 0.000261188,
+        "inside_spread": 1.0
+      },
+      "parity_forward_gap_bp": 1.5065259311919377
+    }
+  ]
+}
