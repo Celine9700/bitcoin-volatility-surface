@@ -1,3 +1,8 @@
 > **Git practice** · This branch uses fictional dates from January 2025 through December 2026. The work was recorded on December 24 and 25, 2026. [See the actual project history](https://github.com/Celine9700/bitcoin-volatility-surface/commits/main/).
 
 # Option prices and a bitcoin volatility surface in C++20
+
+The [Black-76 pricer](cpp/black76.hpp) works in both directions. Give it a volatility and it prices a European call or put on a forward or futures contract. Give it the market price and it finds the implied volatility. The [bitcoin volatility surface](#a-bitcoin-volatility-surface) shows how that number varies with the option's strike price and expiry date.
+
+| Output | Meaning |
+|---|---|
