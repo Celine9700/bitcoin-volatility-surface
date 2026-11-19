@@ -6,3 +6,5 @@ The [Black-76 pricer](cpp/black76.hpp) works in both directions. Give it a volat
 
 | Output | Meaning |
 |---|---|
+| Price | Value today of the call or put |
+| Delta | Change in price when the forward moves by 1 |
