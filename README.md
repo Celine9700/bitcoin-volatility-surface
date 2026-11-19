@@ -8,3 +8,7 @@ The [Black-76 pricer](cpp/black76.hpp) works in both directions. Give it a volat
 |---|---|
 | Price | Value today of the call or put |
 | Delta | Change in price when the forward moves by 1 |
+| Vega | Multiply by 0.01 to estimate the price change when volatility rises by one percentage point, say from 60% to 61% |
+| Implied volatility | The volatility that gives back a quoted price |
+
+## Use it
