@@ -16,3 +16,6 @@ The [Black-76 pricer](cpp/black76.hpp) works in both directions. Give it a volat
 You need Python 3.13, CMake, Ninja and g++ with C++20 support.
 
 ~~~powershell
+python -m pip install -r requirements.txt
+cmake -S . -B build -DCMAKE_CXX_COMPILER=g++ -G Ninja
+cmake --build build
