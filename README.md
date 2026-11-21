@@ -19,3 +19,5 @@ You need Python 3.13, CMake, Ninja and g++ with C++20 support.
 python -m pip install -r requirements.txt
 cmake -S . -B build -DCMAKE_CXX_COMPILER=g++ -G Ninja
 cmake --build build
+ctest --test-dir build
+python -m pytest -q
