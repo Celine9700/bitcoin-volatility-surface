@@ -21,3 +21,8 @@ cmake -S . -B build -DCMAKE_CXX_COMPILER=g++ -G Ninja
 cmake --build build
 ctest --test-dir build
 python -m pytest -q
+~~~
+
+For this three-month bitcoin call, the forward price is $95,000, the strike is $100,000 and the discount factor is 0.99. Enter the time in years (`0.25`) and annual volatility as a decimal (`0.6` for 60%).
+
+~~~powershell
