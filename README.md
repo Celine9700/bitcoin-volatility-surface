@@ -28,3 +28,9 @@ For this three-month bitcoin call, the forward price is $95,000, the strike is $
 ~~~powershell
 "call 95000 100000 0.99 0.25 0.6" | .\build\pricer.exe value
 ~~~
+
+The three numbers you get back are the price ($9,200.71), delta (0.487) and vega (18,756), rounded here. To work backwards, replace `0.6` with `9200.71` and run `pricer.exe implied`. You should get about 0.60.
+
+`pricer bench` measures speed. A line that cannot be priced returns the reason, and the rest still run.
+
+## Speed
