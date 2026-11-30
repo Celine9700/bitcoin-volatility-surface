@@ -93,3 +93,31 @@ def fit(path):
     for s in result["slices"]:
         print(f"{s['expiry']:>8} {s['fitted']['quotes']:3} quotes  vol {s['vol_at_forward']:.3f}  rmse {s['fitted']['rmse_vol']:.4f}"
               f"  held out {s['held_out']['rmse_vol']:.4f}  free of arbitrage {s['arbitrage_free']}")
+
+
+def plot():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    r = json.loads(REPORT.read_text(encoding="utf-8"))
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    k = np.linspace(-0.6, 0.6, 200)
+    colours = plt.cm.viridis(np.linspace(0, 0.85, len(r["slices"])))
+    for s, c in zip(r["slices"], colours):
+        w = s["a"] + s["b"] * (s["rho"] * (k - s["m"]) + np.hypot(k - s["m"], s["sigma"]))
+        ax.plot(k, 100 * np.sqrt(w / s["years"]), color=c, label=s["expiry"])
+    ax.set(xlabel="log(strike / forward)", ylabel="Implied volatility, %", title=f"Bitcoin option volatility, {r['taken_utc'][:16].replace('T', ' ')} UTC")
+    ax.legend(ncol=2, fontsize=8, frameon=False)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(REPORT.with_suffix(".png"), dpi=140, bbox_inches="tight")
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args in (["fetch"], ["plot"]):
+        globals()[args[0]]()
+    elif len(args) == 2 and args[0] == "fit":
+        fit(args[1])
+    else:
+        raise SystemExit(__doc__)

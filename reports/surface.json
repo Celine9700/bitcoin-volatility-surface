@@ -1,0 +1,338 @@
+{
+  "source": "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option",
+  "taken_utc": "2026-12-25T03:11:25+00:00",
+  "sha256": "6fdf562c51e393b90e658018aba33fdda2f3ef999feefc79abc2f98a7cf041c4",
+  "pooled": {
+    "fitted": {
+      "quotes": 347,
+      "inside_spread": 0.8415080691642652,
+      "rmse_vol": 0.004540693215164087
+    },
+    "held_out": {
+      "quotes": 171,
+      "inside_spread": 0.8245736842105262,
+      "rmse_vol": 0.00481119558757093
+    }
+  },
+  "quotes": 1064,
+  "filters": {
+    "kept": 347,
+    "one_sided": 96,
+    "crossed": 0,
+    "in_the_money": 509,
+    "too_short": 24,
+    "too_cheap": 20,
+    "too_wide": 61,
+    "too_far": 7,
+    "no_volatility": 0
+  },
+  "raw_quotes": {
+    "vertical_tests": 942,
+    "vertical_violations": 0,
+    "butterfly_tests": 916,
+    "butterfly_violations": 0
+  },
+  "skipped": [],
+  "fit_ms": 2571.0,
+  "slices": [
+    {
+      "expiry": "27DEC26",
+      "years": 0.00602851,
+      "forward": 49209.19,
+      "a": -0.0009846802874,
+      "b": 0.0287225785,
+      "rho": -0.1726295731,
+      "m": -0.009878736068,
+      "sigma": 0.07741174464,
+      "vol_at_forward": 0.447609,
+      "least_density": 0.179111,
+      "wing_slope": 0.0336809,
+      "arbitrage_free": true,
+      "least_calendar": 0.000520246,
+      "fitted": {
+        "quotes": 12,
+        "rmse_vol": 0.00282468,
+        "worst_vol": 0.00504618,
+        "rmse_price": 6.85223e-05,
+        "inside_spread": 1.0
+      },
+      "held_out": {
+        "quotes": 6,
+        "rmse_vol": 0.00743243,
+        "worst_vol": 0.0152574,
+        "rmse_price": 0.000128445,
+        "inside_spread": 1.0
+      },
+      "parity_forward_gap_bp": 0.8482024435885194
+    },
+    {
+      "expiry": "28DEC26",
+      "years": 0.00876823,
+      "forward": 49207.89,
+      "a": -0.004115286191,
+      "b": 0.04642045573,
+      "rho": -0.2288517057,
+      "m": -0.02005328697,
+      "sigma": 0.1317071565,
+      "vol_at_forward": 0.460085,
+      "least_density": 0.121287,
+      "wing_slope": 0.0570439,
+      "arbitrage_free": true,
+      "least_calendar": 0.00287181,
+      "fitted": {
+        "quotes": 14,
+        "rmse_vol": 0.00282623,
+        "worst_vol": 0.00590982,
+        "rmse_price": 9.81928e-05,
+        "inside_spread": 1.0
+      },
+      "held_out": {
+        "quotes": 7,
+        "rmse_vol": 0.00643251,
+        "worst_vol": 0.0135914,
+        "rmse_price": 0.000132528,
+        "inside_spread": 0.8571
+      },
+      "parity_forward_gap_bp": 1.8517837559106631
+    },
+    {
+      "expiry": "1JAN27",
+      "years": 0.01972714,
+      "forward": 49202.78,
+      "a": -0.04469492643,
+      "b": 0.1260609239,
+      "rho": -0.3193471602,
+      "m": -0.09505117228,
+      "sigma": 0.4221723782,
+      "vol_at_forward": 0.552885,
+      "least_density": 0.0474885,
+      "wing_slope": 0.166318,
+      "arbitrage_free": true,
+      "least_calendar": 1.97844e-06,
+      "fitted": {
+        "quotes": 19,
+        "rmse_vol": 0.00344671,
+        "worst_vol": 0.00753189,
+        "rmse_price": 8.71718e-05,
+        "inside_spread": 1.0
+      },
+      "held_out": {
+        "quotes": 9,
+        "rmse_vol": 0.00480998,
+        "worst_vol": 0.00860723,
+        "rmse_price": 0.000131648,
+        "inside_spread": 0.8889
+      },
+      "parity_forward_gap_bp": 1.674496651309365
+    },
+    {
+      "expiry": "8JAN27",
+      "years": 0.03890522,
+      "forward": 49222.65,
+      "a": -0.0599533692,
+      "b": 0.1451607713,
+      "rho": -0.09997665004,
+      "m": 0.03658230777,
+      "sigma": 0.4975219325,
+      "vol_at_forward": 0.577901,
+      "least_density": 0.0664761,
+      "wing_slope": 0.159673,
+      "arbitrage_free": true,
+      "least_calendar": 3.89069e-06,
+      "fitted": {
+        "quotes": 17,
+        "rmse_vol": 0.00349568,
+        "worst_vol": 0.0109499,
+        "rmse_price": 0.000135851,
+        "inside_spread": 0.9412
+      },
+      "held_out": {
+        "quotes": 8,
+        "rmse_vol": 0.00338976,
+        "worst_vol": 0.00558772,
+        "rmse_price": 0.000176985,
+        "inside_spread": 0.875
+      },
+      "parity_forward_gap_bp": 0.45130672170268227
+    },
+    {
+      "expiry": "15JAN27",
+      "years": 0.0580833,
+      "forward": 49242.16,
+      "a": -0.08915283745,
+      "b": 0.1983154934,
+      "rho": 0.2178676164,
+      "m": 0.2338939234,
+      "sigma": 0.5521327256,
+      "vol_at_forward": 0.581752,
+      "least_density": 0.00100004,
+      "wing_slope": 0.241522,
+      "arbitrage_free": true,
+      "least_calendar": 0.000345097,
+      "fitted": {
+        "quotes": 12,
+        "rmse_vol": 0.00150086,
+        "worst_vol": 0.0028877,
+        "rmse_price": 0.000132332,
+        "inside_spread": 1.0
+      },
+      "held_out": {
+        "quotes": 6,
+        "rmse_vol": 0.00235228,
+        "worst_vol": 0.00441903,
+        "rmse_price": 0.000202785,
+        "inside_spread": 1.0
+      },
+      "parity_forward_gap_bp": 1.2427845255791325
+    },
+    {
+      "expiry": "29JAN27",
+      "years": 0.09643946,
+      "forward": 49289.93,
+      "a": -0.1971859855,
+      "b": 0.2845664996,
+      "rho": -0.03078112644,
+      "m": 0.1237869757,
+      "sigma": 0.7939954379,
+      "vol_at_forward": 0.581161,
+      "least_density": 0.0225374,
+      "wing_slope": 0.293326,
+      "arbitrage_free": true,
+      "least_calendar": 0.00753179,
+      "fitted": {
+        "quotes": 55,
+        "rmse_vol": 0.00482918,
+        "worst_vol": 0.0183267,
+        "rmse_price": 0.000233901,
+        "inside_spread": 0.8909
+      },
+      "held_out": {
+        "quotes": 27,
+        "rmse_vol": 0.00424673,
+        "worst_vol": 0.00998811,
+        "rmse_price": 0.000272048,
+        "inside_spread": 0.8889
+      },
+      "parity_forward_gap_bp": 1.1784455362118251
+    },
+    {
+      "expiry": "26FEB27",
+      "years": 0.17315179,
+      "forward": 49372.54,
+      "a": -0.4072159255,
+      "b": 0.3869155908,
+      "rho": 0.05864138886,
+      "m": 0.2989251383,
+      "sigma": 1.182964769,
+      "vol_at_forward": 0.579242,
+      "least_density": 0.001,
+      "wing_slope": 0.409605,
+      "arbitrage_free": true,
+      "least_calendar": 0.0165772,
+      "fitted": {
+        "quotes": 49,
+        "rmse_vol": 0.00592487,
+        "worst_vol": 0.0219997,
+        "rmse_price": 0.000406751,
+        "inside_spread": 0.6327
+      },
+      "held_out": {
+        "quotes": 24,
+        "rmse_vol": 0.00625037,
+        "worst_vol": 0.0192811,
+        "rmse_price": 0.000402818,
+        "inside_spread": 0.6667
+      },
+      "parity_forward_gap_bp": 3.2262728834320242
+    },
+    {
+      "expiry": "26MAR27",
+      "years": 0.24986412,
+      "forward": 49504.83,
+      "a": -1.809976104,
+      "b": 0.9862657436,
+      "rho": 0.4369975798,
+      "m": 1.316707207,
+      "sigma": 2.120291142,
+      "vol_at_forward": 0.580216,
+      "least_density": 0.0351717,
+      "wing_slope": 1.41726,
+      "arbitrage_free": true,
+      "least_calendar": 0.0191197,
+      "fitted": {
+        "quotes": 52,
+        "rmse_vol": 0.00731341,
+        "worst_vol": 0.0266163,
+        "rmse_price": 0.000462467,
+        "inside_spread": 0.5385
+      },
+      "held_out": {
+        "quotes": 26,
+        "rmse_vol": 0.00711924,
+        "worst_vol": 0.0215704,
+        "rmse_price": 0.000480908,
+        "inside_spread": 0.5
+      },
+      "parity_forward_gap_bp": 1.7093336336659881
+    },
+    {
+      "expiry": "25JUN27",
+      "years": 0.49917919,
+      "forward": 49982.05,
+      "a": -1.628903944,
+      "b": 0.9719370855,
+      "rho": 0.4510341712,
+      "m": 1.433583887,
+      "sigma": 2.043189367,
+      "vol_at_forward": 0.581091,
+      "least_density": 0.0890469,
+      "wing_slope": 1.41031,
+      "arbitrage_free": true,
+      "least_calendar": 0.0303281,
+      "fitted": {
+        "quotes": 57,
+        "rmse_vol": 0.00297299,
+        "worst_vol": 0.010177,
+        "rmse_price": 0.000293057,
+        "inside_spread": 0.9123
+      },
+      "held_out": {
+        "quotes": 28,
+        "rmse_vol": 0.00250115,
+        "worst_vol": 0.00704101,
+        "rmse_price": 0.000299234,
+        "inside_spread": 0.8929
+      },
+      "parity_forward_gap_bp": 4.894179516308217
+    },
+    {
+      "expiry": "24SEP27",
+      "years": 0.74849426,
+      "forward": 50523.33,
+      "a": -0.8347859405,
+      "b": 0.68384283,
+      "rho": 0.3023632816,
+      "m": 0.9926757042,
+      "sigma": 1.599222957,
+      "vol_at_forward": 0.574607,
+      "least_density": 0.138092,
+      "wing_slope": 0.890612,
+      "arbitrage_free": true,
+      "fitted": {
+        "quotes": 60,
+        "rmse_vol": 0.001819,
+        "worst_vol": 0.00742691,
+        "rmse_price": 0.00024541,
+        "inside_spread": 0.9833
+      },
+      "held_out": {
+        "quotes": 30,
+        "rmse_vol": 0.00169632,
+        "worst_vol": 0.00573615,
+        "rmse_price": 0.000261188,
+        "inside_spread": 1.0
+      },
+      "parity_forward_gap_bp": 1.5065259311919377
+    }
+  ]
+}
