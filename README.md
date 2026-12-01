@@ -34,3 +34,7 @@ The three numbers you get back are the price ($9,200.71), delta (0.487) and vega
 `pricer bench` measures speed. A line that cannot be priced returns the reason, and the rest still run.
 
 ## Speed
+
+Median times on my laptop, an Intel i7-1370P with Windows 11:
+
+| What is timed | Median |
