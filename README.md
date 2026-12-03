@@ -41,3 +41,6 @@ Median times on my laptop, an Intel i7-1370P with Windows 11:
 |---|---:|
 | Pricing one option (the benchmark uses only the price) | 222 ns |
 | Implied volatility from a price | 2.4 µs |
+| Fitting ten expiries twice, with and without the test strikes | 2.6 s |
+
+## How it is checked
