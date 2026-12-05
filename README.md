@@ -48,3 +48,5 @@ Median times on my laptop, an Intel i7-1370P with Windows 11:
 | Check | What it tests |
 |---|---|
 | Numerical integration of the payoff, in [Python](tests/test_reference.py) | Uses the definition of the price and none of the formulas in the C++ |
+| Central differences for delta and vega | Uses only prices |
+| Put-call parity and no-arbitrage limits | Must hold for any correct model |
