@@ -44,3 +44,7 @@ Median times on my laptop, an Intel i7-1370P with Windows 11:
 | Fitting ten expiries twice, with and without the test strikes | 2.6 s |
 
 ## How it is checked
+
+| Check | What it tests |
+|---|---|
+| Numerical integration of the payoff, in [Python](tests/test_reference.py) | Uses the definition of the price and none of the formulas in the C++ |
