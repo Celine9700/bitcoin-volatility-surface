@@ -54,3 +54,9 @@ Median times on my laptop, an Intel i7-1370P with Windows 11:
 | Expiry, zero volatility, prices near 1e-20, invalid input | Where such code usually breaks |
 
 ## Two pricing decisions worth explaining
+
+**Solve on the out-of-the-money side.** A deep in-the-money price is almost all intrinsic value, and the part that depends on volatility sits in its last digits. The call and put at one strike share that part, so the solver always works on the smaller option. It takes Newton steps on the logarithm of the price and falls back to bisection whenever a step leaves the known bracket.
+
+**Check the price floor before dividing.** For a call with a forward of 100 and a strike of 90, the lowest possible price at a discount factor of 0.98 is `(100 - 90) × 0.98 = 9.80`. Dividing 9.80 by 0.98 first left a tiny rounding error. The solver read that as 1.4% volatility. Comparing the price directly with the discounted floor gives the correct answer of zero. The test checks 399 put prices at the floor and the nearest representable number on either side, for 1,197 cases.
+
+## A bitcoin volatility surface
