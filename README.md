@@ -50,3 +50,7 @@ Median times on my laptop, an Intel i7-1370P with Windows 11:
 | Numerical integration of the payoff, in [Python](tests/test_reference.py) | Uses the definition of the price and none of the formulas in the C++ |
 | Central differences for delta and vega | Uses only prices |
 | Put-call parity and no-arbitrage limits | Must hold for any correct model |
+| 168 contracts at 4 volatilities each | Where the price still responds to volatility, the solver must recover the input and reproduce the price |
+| Expiry, zero volatility, prices near 1e-20, invalid input | Where such code usually breaks |
+
+## Two pricing decisions worth explaining
