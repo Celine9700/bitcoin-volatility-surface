@@ -60,3 +60,7 @@ Median times on my laptop, an Intel i7-1370P with Windows 11:
 **Check the price floor before dividing.** For a call with a forward of 100 and a strike of 90, the lowest possible price at a discount factor of 0.98 is `(100 - 90) × 0.98 = 9.80`. Dividing 9.80 by 0.98 first left a tiny rounding error. The solver read that as 1.4% volatility. Comparing the price directly with the discounted floor gives the correct answer of zero. The test checks 399 put prices at the floor and the nearest representable number on either side, for 1,197 cases.
 
 ## A bitcoin volatility surface
+
+I took one snapshot of all 1,064 bitcoin options on Deribit at 03:11 UTC on 25 December 2026. The program kept 347 quotes and fitted one five-number curve (raw SVI) to each of ten expiries.
+
+![Implied volatility against strike for ten expiries](reports/surface.png)
