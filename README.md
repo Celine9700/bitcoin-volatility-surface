@@ -69,3 +69,5 @@ I fitted the curves twice. The first fit used all 347 quotes. For the second, I 
 
 | | Quotes scored | Root mean square error, vol points | Model price between bid and ask |
 |---|---:|---:|---:|
+| All quotes in the first fit | 347 | 0.45 | 84% |
+| Strikes left out of the second fit | 171 | 0.48 | 82% |
