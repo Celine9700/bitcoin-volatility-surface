@@ -64,3 +64,8 @@ Median times on my laptop, an Intel i7-1370P with Windows 11:
 I took one snapshot of all 1,064 bitcoin options on Deribit at 03:11 UTC on 25 December 2026. The program kept 347 quotes and fitted one five-number curve (raw SVI) to each of ten expiries.
 
 ![Implied volatility against strike for ten expiries](reports/surface.png)
+
+I fitted the curves twice. The first fit used all 347 quotes. For the second, I sorted the strikes at each expiry and used every other one, 176 quotes in total. At 141 of the 171 strikes I left out, the model price fell between the quoted bid and ask. Both fits use the same snapshot.
+
+| | Quotes scored | Root mean square error, vol points | Model price between bid and ask |
+|---|---:|---:|---:|
