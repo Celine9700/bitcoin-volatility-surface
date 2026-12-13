@@ -71,3 +71,9 @@ I fitted the curves twice. The first fit used all 347 quotes. For the second, I 
 |---|---:|---:|---:|
 | All quotes in the first fit | 347 | 0.45 | 84% |
 | Strikes left out of the second fit | 171 | 0.48 | 82% |
+
+The [report](reports/surface.json) has every expiry. February and March 2027 fit worst: only 67% and 50% of their left-out strikes land inside the spread.
+
+**Which quotes count.** Each strike is used once, through the option without intrinsic value. That drops 509 quotes. The filter also removes 96 with a missing side, 61 wider than a quarter of their price, 24 within two days of expiry, 20 cheaper than five price steps and 7 at extreme strikes.
+
+**Arbitrage.** Neither the raw quotes nor the fitted curves offered a riskless trade under these checks:
