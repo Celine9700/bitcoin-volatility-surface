@@ -77,3 +77,6 @@ The [report](reports/surface.json) has every expiry. February and March 2027 fit
 **Which quotes count.** Each strike is used once, through the option without intrinsic value. That drops 509 quotes. The filter also removes 96 with a missing side, 61 wider than a quarter of their price, 24 within two days of expiry, 20 cheaper than five price steps and 7 at extreme strikes.
 
 **Arbitrage.** Neither the raw quotes nor the fitted curves offered a riskless trade under these checks:
+
+| Check | What would fail it |
+|---|---|
