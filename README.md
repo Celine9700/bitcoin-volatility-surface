@@ -80,3 +80,6 @@ The [report](reports/surface.json) has every expiry. February and March 2027 fit
 
 | Check | What would fail it |
 |---|---|
+| Raw quotes, 942 pairs and 916 triples of neighbouring strikes | Buying at the ask and selling at the bid locks in a profit |
+| Each curve | A negative probability at some final price (a butterfly) |
+| Neighbouring expiries | Less total variance at the later date (a calendar) |
