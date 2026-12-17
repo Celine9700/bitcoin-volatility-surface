@@ -83,3 +83,6 @@ The [report](reports/surface.json) has every expiry. February and March 2027 fit
 | Raw quotes, 942 pairs and 916 triples of neighbouring strikes | Buying at the ask and selling at the bid locks in a profit |
 | Each curve | A negative probability at some final price (a butterfly) |
 | Neighbouring expiries | Less total variance at the later date (a calendar) |
+| Wings | Variance rising faster than prices allow, a slope above 2 |
+
+The curves are checked at 601 strikes, from about 22% to 450% of the forward. A finer violation between those points, or beyond them, would be missed.
