@@ -86,3 +86,8 @@ The [report](reports/surface.json) has every expiry. February and March 2027 fit
 | Wings | Variance rising faster than prices allow, a slope above 2 |
 
 The curves are checked at 601 strikes, from about 22% to 450% of the forward. A finer violation between those points, or beyond them, would be missed.
+
+**What the first version got wrong.** I fitted from the nearest expiry outwards, holding each curve above the one before. An option with two weeks left is only quoted near today's price, so its curve is a guess at far strikes. That guess pushed up the March curve, which has real quotes there. Its error on left-out strikes was 1.1 vol points. Fitting from the last expiry inwards makes the guess give way instead, and the error fell to 0.7. Across all expiries it fell from 0.81 to 0.48. I found this on the same snapshot reported here, so the improvement still needs a second day to confirm it.
+
+~~~powershell
+python deribit.py fetch
