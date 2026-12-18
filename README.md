@@ -91,3 +91,5 @@ The curves are checked at 601 strikes, from about 22% to 450% of the forward. A 
 
 ~~~powershell
 python deribit.py fetch
+python deribit.py fit cache/<the file it names>
+python deribit.py plot
