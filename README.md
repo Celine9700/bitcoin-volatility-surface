@@ -93,3 +93,8 @@ The curves are checked at 601 strikes, from about 22% to 450% of the forward. A 
 python deribit.py fetch
 python deribit.py fit cache/<the file it names>
 python deribit.py plot
+~~~
+
+`fetch` reads public market data and needs no account. The snapshot stays on my machine, and the report records its SHA-256. A new fetch gives new quotes, so the numbers above can't be reproduced from the exchange later. The tests use invented quotes and run offline.
+
+## Limits
