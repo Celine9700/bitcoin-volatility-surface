@@ -98,3 +98,6 @@ python deribit.py plot
 `fetch` reads public market data and needs no account. The snapshot stays on my machine, and the report records its SHA-256. A new fetch gives new quotes, so the numbers above can't be reproduced from the exchange later. The tests use invented quotes and run offline.
 
 ## Limits
+
+- European exercise only.
+- One snapshot. It says nothing about how the surface moves.
