@@ -101,3 +101,6 @@ python deribit.py plot
 
 - European exercise only.
 - One snapshot. It says nothing about how the surface moves.
+- The forward comes from the exchange. I checked it against pairs of calls and puts with strikes within 10% of that forward. At each expiry, the median forward implied by those pairs was within 5 basis points (0.05%) of the exchange value.
+- Interest is taken as zero, because these options are priced and settled in bitcoin.
+- For the pricer on its own, prices are in the currency of the forward, so convert bitcoin prices first. The surface does this itself.
