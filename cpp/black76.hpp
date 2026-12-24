@@ -20,7 +20,7 @@ struct Contract {
 struct Value {
     double price;
     double delta;  // change in price per 1.00 move in the forward
-    double vega;   // change in price per 1.00 move in volatility, so 0.01 of it is one vol point
+    double vega;   // A rise in volatility from 20% to 21% changes the price by about 0.01 * vega.
 };
 
 inline double density(double x) { return std::exp(-0.5 * x * x) * std::numbers::inv_sqrtpi / std::numbers::sqrt2; }
@@ -39,11 +39,11 @@ inline double intrinsic(const Contract& c) {  // undiscounted
 
 namespace detail {
 
-// Undiscounted value of whichever of the call and put is out of the money.
-// It has no intrinsic part to swamp a small time value.
+// The call and put share the same time value. Use the out-of-the-money
+// option so there's no intrinsic value to subtract. Discount the result later.
 inline double time_value(double forward, double strike, double deviation) {
     if (deviation <= 0) return 0;
-    // At the strike the two terms below nearly cancel, and this is the same quantity without the loss.
+    // At the strike, erf keeps the small difference between the two terms below.
     if (forward == strike) return forward * std::erf(deviation / (2 * std::numbers::sqrt2));
     const double d1 = std::log(forward / strike) / deviation + 0.5 * deviation, d2 = d1 - deviation;
     const double value = strike >= forward ? forward * cumulative(d1) - strike * cumulative(d2)
@@ -72,9 +72,8 @@ inline double implied_volatility(const Contract& c, double price) {
     check(c);
     if (!std::isfinite(price)) throw std::invalid_argument("price must be a number");
     if (c.years == 0) throw std::domain_error("no volatility is implied at expiry");
-    // A call and a put at the same strike share one time value, so solve for the out-of-the-money one.
-    // Compare with the limits as they are quoted, discounted. Dividing the price by the discount first
-    // would turn its last-digit rounding into a volatility.
+    // Compare the quoted price with the discounted floor before dividing by the discount.
+    // Otherwise, rounding alone can make a zero-volatility option look like it has time value.
     const double floor = c.discount * intrinsic(c), excess = price - floor;
     const double rounding = 4 * std::numeric_limits<double>::epsilon() * floor;  // zero out of the money
     if (excess < -rounding) throw std::domain_error("price is below intrinsic value");
@@ -90,8 +89,8 @@ inline double implied_volatility(const Contract& c, double price) {
         high *= 2;
         if (high > 128) throw std::domain_error("price is too close to its no-arbitrage limit");
     }
-    // Newton steps on log(value), which stays well scaled for tiny prices. Any step that leaves
-    // the bracket is replaced by bisection, so it always converges.
+    // Use log prices so Newton's method can handle tiny values.
+    // If a step falls outside the current bounds, try the midpoint instead.
     const double moneyness = std::log(c.forward / c.strike);
     double x = std::clamp(std::sqrt(2 * std::abs(moneyness)), low + 0.01 * (high - low), high);
     for (int i = 0; i < 200; ++i) {
