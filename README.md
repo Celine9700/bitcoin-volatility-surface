@@ -107,3 +107,7 @@ python deribit.py plot
 - Deep in the money, a price rounded to the cent may not identify a volatility at all. That is a property of the price.
 
 ## Related projects
+
+- [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
+- [Can liquidity providers on Uniswap make money?](https://github.com/Celine9700/uniswap-liquidity-risk)
+- [Why did the simpler crypto portfolio lose less?](https://github.com/Celine9700/crypto-portfolio-rebalancing)
