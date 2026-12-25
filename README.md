@@ -1,12 +1,12 @@
 # Option prices and a bitcoin volatility surface in C++20
 
-Two parts. The [surface](#a-bitcoin-volatility-surface) turns a page of real quotes into one consistent set of volatilities. It rests on a small, header-only pricer for European options on a forward or futures price, using the Black (1976) model. Given a price instead of a volatility, it finds the volatility the price implies.
+The [Black-76 pricer](cpp/black76.hpp) works in both directions. Give it a volatility and it prices a European call or put on a forward or futures contract. Give it the market price and it finds the implied volatility. The [bitcoin volatility surface](#a-bitcoin-volatility-surface) shows how that number varies with the option's strike price and expiry date.
 
 | Output | Meaning |
 |---|---|
 | Price | Value today of the call or put |
 | Delta | Change in price when the forward moves by 1 |
-| Vega | Change in price when volatility moves by 1.00. One vol point is a hundredth of it |
+| Vega | Multiply by 0.01 to estimate the price change when volatility rises by one percentage point, say from 60% to 61% |
 | Implied volatility | The volatility that gives back a quoted price |
 
 ## Use it
@@ -21,13 +21,15 @@ ctest --test-dir build
 python -m pytest -q
 ~~~
 
-Each input line is: type, forward, strike, discount factor, years to expiry, then volatility or price. This prices a three-month bitcoin call:
+For this three-month bitcoin call, the forward price is $95,000, the strike is $100,000 and the discount factor is 0.99. Enter the time in years (`0.25`) and annual volatility as a decimal (`0.6` for 60%).
 
 ~~~powershell
 "call 95000 100000 0.99 0.25 0.6" | .\build\pricer.exe value
 ~~~
 
-`pricer implied` takes a price in the last place. `pricer bench` measures speed. A line that cannot be priced returns the reason, and the rest still run.
+The three numbers you get back are the price ($9,200.71), delta (0.487) and vega (18,756), rounded here. To work backwards, replace `0.6` with `9200.71` and run `pricer.exe implied`. You should get about 0.60.
+
+`pricer bench` measures speed. A line that cannot be priced returns the reason, and the rest still run.
 
 ## Speed
 
@@ -35,25 +37,25 @@ Median times on my laptop, an Intel i7-1370P with Windows 11:
 
 | What is timed | Median |
 |---|---:|
-| Price, delta and vega | 222 ns |
+| Pricing one option (the benchmark uses only the price) | 222 ns |
 | Implied volatility from a price | 2.4 µs |
 | Fitting ten expiries twice, with and without the test strikes | 2.6 s |
 
 ## How it is checked
 
-| Check | Why it is independent |
+| Check | What it tests |
 |---|---|
 | Numerical integration of the payoff, in [Python](tests/test_reference.py) | Uses the definition of the price and none of the formulas in the C++ |
 | Central differences for delta and vega | Uses only prices |
 | Put-call parity and no-arbitrage limits | Must hold for any correct model |
-| Price to volatility and back, across 168 contracts and 4 volatilities each | Closes the loop |
+| 168 contracts at 4 volatilities each | Where the price still responds to volatility, the solver must recover the input and reproduce the price |
 | Expiry, zero volatility, prices near 1e-20, invalid input | Where such code usually breaks |
 
 ## Two pricing decisions worth explaining
 
 **Solve on the out-of-the-money side.** A deep in-the-money price is almost all intrinsic value, and the part that depends on volatility sits in its last digits. The call and put at one strike share that part, so the solver always works on the smaller option. It takes Newton steps on the logarithm of the price and falls back to bisection whenever a step leaves the known bracket.
 
-**Compare with intrinsic value after discounting.** An early version divided the price by the discount factor first. For a call with forward 100, strike 90, discount 0.98 and price 9.80, which is exactly intrinsic value, that division left an error of about 2e-15. The solver turned it into a volatility of 1.4% when the answer is zero. The test now covers 1,197 such prices, each also moved by one unit in the last place.
+**Check the price floor before dividing.** For a call with a forward of 100 and a strike of 90, the lowest possible price at a discount factor of 0.98 is `(100 - 90) × 0.98 = 9.80`. Dividing 9.80 by 0.98 first left a tiny rounding error. The solver read that as 1.4% volatility. Comparing the price directly with the discounted floor gives the correct answer of zero. The test checks 399 put prices at the floor and the nearest representable number on either side, for 1,197 cases.
 
 ## A bitcoin volatility surface
 
@@ -61,12 +63,12 @@ I took one snapshot of all 1,064 bitcoin options on Deribit at 03:11 UTC on 25 D
 
 ![Implied volatility against strike for ten expiries](reports/surface.png)
 
-To see how well it predicts prices it was not shown, I also fitted each curve on every other strike and priced the strikes left out.
+I fitted the curves twice. The first fit used all 347 quotes. For the second, I sorted the strikes at each expiry and used every other one, 176 quotes in total. At 141 of the 171 strikes I left out, the model price fell between the quoted bid and ask. Both fits use the same snapshot.
 
-| | Quotes | Typical error, vol points | Model price inside bid and ask |
+| | Quotes scored | Root mean square error, vol points | Model price between bid and ask |
 |---|---:|---:|---:|
-| Used in the fit | 347 | 0.45 | 84% |
-| Left out | 171 | 0.48 | 82% |
+| All quotes in the first fit | 347 | 0.45 | 84% |
+| Strikes left out of the second fit | 171 | 0.48 | 82% |
 
 The [report](reports/surface.json) has every expiry. February and March 2027 fit worst: only 67% and 50% of their left-out strikes land inside the spread.
 
@@ -97,7 +99,7 @@ python deribit.py plot
 
 - European exercise only.
 - One snapshot. It says nothing about how the surface moves.
-- The forward comes from the exchange. Calls and puts at the same strike imply one within 5 basis points of it for every expiry.
+- The forward comes from the exchange. I checked it against pairs of calls and puts with strikes within 10% of that forward. At each expiry, the median forward implied by those pairs was within 5 basis points (0.05%) of the exchange value.
 - Interest is taken as zero, because these options are priced and settled in bitcoin.
 - For the pricer on its own, prices are in the currency of the forward, so convert bitcoin prices first. The surface does this itself.
 - Deep in the money, a price rounded to the cent may not identify a volatility at all. That is a property of the price.
@@ -110,6 +112,6 @@ python deribit.py plot
 
 [The paper](https://github.com/Celine9700/bitcoin-execution/blob/main/paper/paper.pdf) covers this work and the bitcoin execution studies.
 
-I first built these in one repository, then split them. The commits here keep their original dates, so a few messages mention work that now lives in another project.
+I first built these projects in one repository, then split them. The commits here keep their original dates.
 
 Celine Sana
