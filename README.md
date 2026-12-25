@@ -112,6 +112,6 @@ python deribit.py plot
 
 [The paper](https://github.com/Celine9700/bitcoin-execution/blob/main/paper/paper.pdf) covers this work and the bitcoin execution studies.
 
-I first built these projects in one repository, then split them. The commits here keep their original dates.
+I first built these projects in one repository, then split them. The [original commits](https://github.com/Celine9700/bitcoin-volatility-surface/commits/b35a757376c3f49dcd5472b14bb3d21b3bd286d0/) keep their dates. The 652 practice commits replay the same files on simulated dates. Each commit message includes the original work dates.
 
 Celine Sana
