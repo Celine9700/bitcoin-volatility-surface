@@ -111,3 +111,9 @@ python deribit.py plot
 - [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
 - [Can liquidity providers on Uniswap make money?](https://github.com/Celine9700/uniswap-liquidity-risk)
 - [Why did the simpler crypto portfolio lose less?](https://github.com/Celine9700/crypto-portfolio-rebalancing)
+
+[The paper](https://github.com/Celine9700/bitcoin-execution/blob/main/paper/paper.pdf) covers this work and the bitcoin execution studies.
+
+I first built these projects in one repository, then split them. The commits on the main branch keep their original dates.
+
+Celine Sana
