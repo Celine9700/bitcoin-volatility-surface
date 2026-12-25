@@ -11,7 +11,10 @@ Two parts. The [surface](#a-bitcoin-volatility-surface) turns a page of real quo
 
 ## Use it
 
+You need Python 3.13, CMake, Ninja and g++ with C++20 support.
+
 ~~~powershell
+python -m pip install -r requirements.txt
 cmake -S . -B build -DCMAKE_CXX_COMPILER=g++ -G Ninja
 cmake --build build
 ctest --test-dir build
@@ -25,6 +28,16 @@ Each input line is: type, forward, strike, discount factor, years to expiry, the
 ~~~
 
 `pricer implied` takes a price in the last place. `pricer bench` measures speed. A line that cannot be priced returns the reason, and the rest still run.
+
+## Speed
+
+Median times on my laptop, an Intel i7-1370P with Windows 11:
+
+| What is timed | Median |
+|---|---:|
+| Price, delta and vega | 222 ns |
+| Implied volatility from a price | 2.4 µs |
+| Fitting ten expiries twice, with and without the test strikes | 2.6 s |
 
 ## How it is checked
 
@@ -88,3 +101,9 @@ python deribit.py plot
 - Interest is taken as zero, because these options are priced and settled in bitcoin.
 - For the pricer on its own, prices are in the currency of the forward, so convert bitcoin prices first. The surface does this itself.
 - Deep in the money, a price rounded to the cent may not identify a volatility at all. That is a property of the price.
+
+## Where this came from
+
+I split this project out of [a larger repository](https://github.com/Celine9700/quant). The commits kept here are the ones that touched these files, with their original dates. [The paper](https://github.com/Celine9700/quant/blob/main/paper/paper.pdf) covers this work and the related studies.
+
+Celine Sana

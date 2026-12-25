@@ -1,0 +1,24 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: C++ tests with memory and undefined-behavior checks
+        run: |
+          cmake -S . -B build-check -DCMAKE_BUILD_TYPE=Debug -DSANITIZE=ON
+          cmake --build build-check -j
+          ctest --test-dir build-check --output-on-failure --no-tests=error
+      - name: Release build and full tests
+        run: |
+          cmake -S . -B build && cmake --build build -j
+          ctest --test-dir build --output-on-failure
+          python -m pytest -q
