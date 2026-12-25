@@ -38,7 +38,7 @@ struct Svi {
 
 struct Rules {
     double min_years = 2.0 / 365;     // the last two days move with every tick of the forward
-    double min_price = 0.0005;        // two or more of the exchange's smallest steps (0.0001)
+    double min_price = 0.0005;        // Below five ticks, a single tick (0.0001) exceeds 20% of the bid.
     double max_relative_spread = 0.25;
     double max_abs_k = 1.2;
 };
@@ -151,6 +151,7 @@ inline Svi fit(const std::vector<Point>& points, double years, const Svi* after)
     for (const auto& p : points) lowest = std::min(lowest, p.vol);
     std::vector<double> weight;
     for (const auto& p : points) {
+        // Cap the weight so one unusually tight quote can't dominate the fit.
         const double half = std::max((p.ask_vol - p.bid_vol) / 2, 0.0025);
         weight.push_back(1 / (half * half));
         total += weight.back();
