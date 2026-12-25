@@ -106,13 +106,17 @@ python deribit.py plot
 - For the pricer on its own, prices are in the currency of the forward, so convert bitcoin prices first. The surface does this itself.
 - Deep in the money, a price rounded to the cent may not identify a volatility at all. That is a property of the price.
 
+## License
+
+Copyright 2026 Celine Sana. The [Apache License 2.0](LICENSE) covers the original source code, tests and build scripts, subject to the exclusions below. See [NOTICE](NOTICE) for attribution.
+
+The Apache license excludes research optimizers, manuscripts, documentation, reports, figures, data and third-party code. Third-party materials remain subject to their own terms.
+
 ## Related projects
 
 - [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
 - [Can liquidity providers on Uniswap make money?](https://github.com/Celine9700/uniswap-liquidity-risk)
 - [Why did the simpler crypto portfolio lose less?](https://github.com/Celine9700/crypto-portfolio-rebalancing)
-
-[The paper](https://github.com/Celine9700/bitcoin-execution/blob/main/paper/paper.pdf) covers this work and the bitcoin execution studies.
 
 I first built these projects in one repository, then split them. The commits on the main branch keep their original dates.
 
